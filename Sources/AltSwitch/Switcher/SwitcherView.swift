@@ -237,6 +237,8 @@ struct SwitcherView: View {
                 .font(.system(size: 10.5, weight: .medium))
                 .foregroundStyle(Color.secondary)
                 .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .allowsTightening(true)
                 .padding(.horizontal, 12)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }

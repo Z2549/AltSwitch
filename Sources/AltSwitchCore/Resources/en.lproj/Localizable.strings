@@ -66,7 +66,7 @@
 "settings.appearance.layout" = "Layout";
 "settings.appearance.content" = "Content";
 "settings.appearance.position" = "Position";
-"settings.appearance.columns" = "Columns per row";
+"settings.appearance.columns" = "Max columns per row";
 "settings.appearance.columns.value" = "%@ columns";
 "settings.appearance.rows" = "Max visible rows";
 "settings.appearance.rows.value.one" = "%@ row";

@@ -79,8 +79,15 @@ final class SwitcherViewModel: ObservableObject {
         }
     }
 
-    var columns: Int {
+    /// Configured upper bound for columns per row (sanitized to 2...8).
+    var maxColumns: Int {
         min(max(appearance.columns, 2), 8)
+    }
+
+    /// Effective columns: shrink to fit the actual number of windows so the panel width
+    /// follows the content instead of reserving empty slots up to the configured maximum.
+    var columns: Int {
+        min(maxColumns, max(items.count, 1))
     }
 
     var visibleRows: Int {
