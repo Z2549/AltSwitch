@@ -62,6 +62,9 @@ AltSwitch 是一个常驻菜单栏的原生 macOS 应用，使用 Swift / AppKit
 # release 构建并启动
 ALTSWITCH_CONFIGURATION=release ./script/build_and_run.sh --verify
 
+# 构建 release 并安装到 /Applications（之后可在“访达 → 应用程序”中看到并启动）
+ALTSWITCH_CONFIGURATION=release ./script/build_and_run.sh --install
+
 # 其他模式：--logs / --telemetry 启动并实时查看日志，--debug 通过 lldb 启动
 ./script/build_and_run.sh --logs
 
@@ -75,7 +78,7 @@ swift run altswitch-probe --seconds 20 --verbose
 swift script/generate_icon.swift
 ```
 
-构建产物位于 `dist/AltSwitch.app`。可以将它复制到 `/Applications` 后从 Finder 或 `open` 启动。
+构建产物位于 `dist/AltSwitch.app`。使用 `--install` 模式会自动把应用复制到 `/Applications/AltSwitch.app` 并启动，之后可以直接在“访达 → 应用程序”中看到和打开它。普通构建模式只更新 `dist/AltSwitch.app`，不会自动覆盖 `/Applications` 中的已安装副本。
 
 ### 签名与稳定性
 

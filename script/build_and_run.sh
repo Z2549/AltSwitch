@@ -115,8 +115,21 @@ case "$MODE" in
     pgrep -x "$APP_NAME" >/dev/null
     echo "$APP_NAME is running (pid $(pgrep -x "$APP_NAME" | head -1))"
     ;;
+  --install|install)
+    INSTALL_APP="/Applications/$APP_NAME.app"
+    if [[ ! -w "/Applications" ]]; then
+      echo "error: /Applications is not writable by this user" >&2
+      exit 1
+    fi
+    pkill -x "$APP_NAME" >/dev/null 2>&1 || true
+    sleep 0.3
+    rm -rf "$INSTALL_APP"
+    ditto "$APP_BUNDLE" "$INSTALL_APP"
+    echo "Installed $APP_NAME to $INSTALL_APP"
+    /usr/bin/open -n "$INSTALL_APP"
+    ;;
   *)
-    echo "usage: $0 [run|--debug|--logs|--telemetry|--verify]" >&2
+    echo "usage: $0 [run|--debug|--logs|--telemetry|--verify|--install]" >&2
     exit 2
     ;;
 esac
