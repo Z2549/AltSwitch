@@ -12,6 +12,7 @@ struct ConfigTests {
     @Test func defaultsContainRequestedGestures() {
         let config = AppConfig.default
         #expect(config.schemaVersion == 2)
+        #expect(config.language == .system)
         #expect(config.gestures.count == 3)
         #expect(config.gestures[0].fingerCount == 3)
         #expect(config.gestures[0].direction == .down)
@@ -25,7 +26,9 @@ struct ConfigTests {
         #expect(config.gestures[2].distanceThreshold == 0.03)
         #expect(config.gestures[2].stepDistance == 0.05)
         #expect(config.gestures[2].cooldown == 0.35)
-        #expect(config.gestures[2].gestureDisplayName == "3 指左右滑动")
+        let swipeName = config.gestures[2].gestureDisplayName
+        #expect(swipeName == L10n.localized("gesture.display.swipe", language: "en", "3")
+            || swipeName == L10n.localized("gesture.display.swipe", language: "zh-Hans", "3"))
         #expect(config.hotkey.displayString == "⌥Tab")
         #expect(config.conflictingGestureBindingIDs.isEmpty)
     }
@@ -38,6 +41,7 @@ struct ConfigTests {
         #expect(store.loadWarning == nil)
         #expect(FileManager.default.fileExists(atPath: store.configFileURL.path))
 
+        store.config.language = .english
         store.config.appearance.layout = .list
         store.config.appearance.iconSize = 96
         store.config.appearance.contentMode = .windowThumbnail
@@ -49,6 +53,7 @@ struct ConfigTests {
         let reloaded = ConfigStore(directory: directory)
         #expect(reloaded.loadWarning == nil)
         #expect(reloaded.config == store.config)
+        #expect(reloaded.config.language == .english)
         #expect(reloaded.config.appearance.layout == .list)
         #expect(reloaded.config.appearance.iconSize == 96)
         #expect(reloaded.config.appearance.contentMode == .windowThumbnail)
@@ -69,6 +74,7 @@ struct ConfigTests {
         let store = ConfigStore(directory: directory)
         #expect(store.loadWarning == nil)
         #expect(store.config.appearance.iconSize == 80)
+        #expect(store.config.language == .system)
         #expect(store.config.appearance.columns == AppearanceConfig().columns)
         // Older config files without contentMode keep the app-icon switcher.
         #expect(store.config.appearance.contentMode == .appIcon)

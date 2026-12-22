@@ -123,7 +123,7 @@ final class WindowManager {
             let appElement = AXUIElementCreateApplication(pid)
             AXUIElementSetMessagingTimeout(appElement, 0.25)
             guard let axWindows = copyWindows(of: appElement) else { continue }
-            let appName = app.localizedName ?? app.bundleIdentifier ?? "应用"
+            let appName = app.localizedName ?? app.bundleIdentifier ?? L10n.t("window.appFallback")
             let bundleID = app.bundleIdentifier
             for axWindow in axWindows {
                 guard let windowID = windowID(of: axWindow) else { continue }
@@ -144,7 +144,7 @@ final class WindowManager {
                         pid: pid,
                         appName: appName,
                         bundleID: bundleID,
-                        title: rawTitle.isEmpty ? "未命名窗口" : rawTitle,
+                        title: rawTitle.isEmpty ? L10n.t("window.untitled") : rawTitle,
                         isMinimized: minimized,
                         axWindow: axWindow,
                         icon: icon(for: app)
@@ -251,17 +251,17 @@ final class WindowManager {
     /// Minimizes the frontmost window. Returns whether it succeeded and a user-facing message.
     func minimizeFrontWindow() -> (success: Bool, message: String) {
         guard AXIsProcessTrusted() else {
-            return (false, "需要辅助功能权限，请在 AltSwitch 设置中授权")
+            return (false, L10n.t("window.minimize.needAccessibility"))
         }
         guard let frontmost = NSWorkspace.shared.frontmostApplication else {
-            return (false, "没有可最小化的前台窗口")
+            return (false, L10n.t("window.minimize.noFrontmost"))
         }
         if frontmost.processIdentifier == ownPID {
             if let keyWindow = NSApp.keyWindow {
                 keyWindow.miniaturize(nil)
-                return (true, "已最小化当前窗口")
+                return (true, L10n.t("window.minimize.success"))
             }
-            return (false, "没有可最小化的前台窗口")
+            return (false, L10n.t("window.minimize.noFrontmost"))
         }
 
         let appElement = AXUIElementCreateApplication(frontmost.processIdentifier)
@@ -273,18 +273,18 @@ final class WindowManager {
             }
         }
         guard let target else {
-            return (false, "没有找到可最小化的窗口")
+            return (false, L10n.t("window.minimize.notFound"))
         }
         let error = AXUIElementSetAttributeValue(target, kAXMinimizedAttribute as CFString, kCFBooleanTrue)
         if error == .success {
             AppLog.windows.info("minimized front window of \(frontmost.localizedName ?? "app", privacy: .public)")
-            return (true, "已最小化当前窗口")
+            return (true, L10n.t("window.minimize.success"))
         }
         AppLog.windows.error("AX minimize failed: \(error.rawValue); falling back to Command-M")
         if synthesizeCommandM() {
-            return (true, "已最小化当前窗口")
+            return (true, L10n.t("window.minimize.success"))
         }
-        return (false, "当前窗口无法最小化（可能处于全屏）")
+        return (false, L10n.t("window.minimize.cannot"))
     }
 
     /// Sends ⌘M to the frontmost app as a fallback when AX minimize is refused.

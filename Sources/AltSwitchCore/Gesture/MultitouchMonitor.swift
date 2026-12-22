@@ -14,7 +14,7 @@ public enum MultitouchError: Error, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .startFailed(let message):
-            return message.isEmpty ? "触控板监听启动失败" : message
+            return message.isEmpty ? L10n.t("multitouch.startFailed") : message
         }
     }
 }

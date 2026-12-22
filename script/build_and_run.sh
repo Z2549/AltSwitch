@@ -31,6 +31,15 @@ chmod +x "$APP_BINARY"
 if [[ -f "$ROOT_DIR/Resources/AppIcon.icns" ]]; then
   cp "$ROOT_DIR/Resources/AppIcon.icns" "$APP_RESOURCES/AppIcon.icns"
 fi
+# App-level localization folders (InfoPlist.strings).
+for lproj in "$ROOT_DIR"/Resources/*.lproj; do
+  [[ -d "$lproj" ]] && cp -R "$lproj" "$APP_RESOURCES/"
+done
+# SwiftPM resource bundles (localization tables for AltSwitchCore, etc.).
+BUILD_DIR="$(dirname "$BUILD_BINARY")"
+for bundle in "$BUILD_DIR"/*.bundle; do
+  [[ -d "$bundle" ]] && cp -R "$bundle" "$APP_RESOURCES/"
+done
 
 cat >"$INFO_PLIST" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -38,7 +47,12 @@ cat >"$INFO_PLIST" <<PLIST
 <plist version="1.0">
 <dict>
   <key>CFBundleDevelopmentRegion</key>
-  <string>zh_CN</string>
+  <string>en</string>
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>en</string>
+    <string>zh-Hans</string>
+  </array>
   <key>CFBundleExecutable</key>
   <string>$APP_NAME</string>
   <key>CFBundleIdentifier</key>
@@ -66,7 +80,7 @@ cat >"$INFO_PLIST" <<PLIST
   <key>NSPrincipalClass</key>
   <string>NSApplication</string>
   <key>NSScreenCaptureUsageDescription</key>
-  <string>AltSwitch 需要“屏幕录制”权限，以便在窗口切换器中显示各窗口的实时缩略图。</string>
+  <string>AltSwitch needs Screen Recording permission to show live window thumbnails in the switcher.</string>
 </dict>
 </plist>
 PLIST

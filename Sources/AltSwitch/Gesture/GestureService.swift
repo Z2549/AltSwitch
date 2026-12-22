@@ -2,18 +2,40 @@ import AppKit
 import Combine
 import AltSwitchCore
 
+/// Structured description of the most recent match so it can be re-localized when the language changes.
+private enum LastGestureMatch {
+    case none
+    case action(fingerCount: Int, direction: SwipeDirection, action: GestureAction)
+    case liveSwitch(fingerCount: Int)
+
+    var description: String {
+        switch self {
+        case .none:
+            return L10n.t("gesture.lastMatch.none")
+        case .action(let fingerCount, let direction, let action):
+            return L10n.t("gesture.lastMatch.action", String(fingerCount), direction.displayName, action.displayName)
+        case .liveSwitch(let fingerCount):
+            return L10n.t("gesture.lastMatch.swipe", String(fingerCount))
+        }
+    }
+}
+
 /// Bridges raw trackpad frames to one-shot action recognizers and the continuous swipe-switcher recognizer.
 final class GestureService: ObservableObject {
     @Published private(set) var isRunning = false
     @Published private(set) var deviceCount = 0
     @Published private(set) var lastError: String?
     @Published private(set) var activeFingerCount = 0
-    @Published private(set) var lastMatchDescription: String = "尚未识别到手势"
+    @Published private var lastMatch: LastGestureMatch = .none
 
     var onAction: ((GestureAction, GestureBinding) -> Void)?
     var onSwipeBegan: ((GestureBinding) -> Void)?
     var onSwipeStep: ((Int) -> Void)?
     var onSwipeEnded: ((Int) -> Void)?
+
+    var lastMatchDescription: String {
+        lastMatch.description
+    }
 
     private let monitor: MultitouchMonitor
     private var actionRecognizers: [Int: GestureRecognizer] = [:]
@@ -134,9 +156,8 @@ final class GestureService: ObservableObject {
 
         if let match = actionRecognizer.process(touches: frame.touches, timestamp: frame.timestamp),
            let binding = effectiveActionBindings.first(where: { $0.id == match.bindingID }) {
-            let description = "\(match.fingerCount) 指\(match.direction.displayName) → \(match.action.displayName)"
-            lastMatchDescription = description
-            AppLog.gestures.info("recognized gesture: \(description, privacy: .public)")
+            lastMatch = .action(fingerCount: match.fingerCount, direction: match.direction, action: match.action)
+            AppLog.gestures.info("recognized gesture: \(self.lastMatchDescription, privacy: .public)")
             onAction?(binding.action, binding)
         }
 
@@ -145,9 +166,8 @@ final class GestureService: ObservableObject {
             switch event {
             case .began(let bindingID, let fingerCount):
                 guard let binding = effectiveSwipeBindings.first(where: { $0.id == bindingID }) else { continue }
-                let description = "\(fingerCount) 指左右滑动 → 跟手切换窗口"
-                lastMatchDescription = description
-                AppLog.gestures.info("recognized gesture: \(description, privacy: .public)")
+                lastMatch = .liveSwitch(fingerCount: fingerCount)
+                AppLog.gestures.info("recognized gesture: \(self.lastMatchDescription, privacy: .public)")
                 onSwipeBegan?(binding)
             case .stepped(let steps):
                 onSwipeStep?(steps)

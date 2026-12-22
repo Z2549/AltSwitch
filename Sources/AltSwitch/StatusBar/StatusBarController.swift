@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import AltSwitchCore
 
 /// Menu bar entry point: switch windows, open settings, inspect status, restart gestures, quit.
@@ -13,9 +14,13 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     private let onRestartGestureEngine: () -> Void
 
     private var switcherItem: NSMenuItem?
+    private var settingsItem: NSMenuItem?
+    private var restartItem: NSMenuItem?
     private var permissionItem: NSMenuItem?
     private var engineItem: NSMenuItem?
     private var hotkeyItem: NSMenuItem?
+    private var quitItem: NSMenuItem?
+    private var cancellables = Set<AnyCancellable>()
 
     init(
         status: AppStatus,
@@ -38,60 +43,93 @@ final class StatusBarController: NSObject, NSMenuDelegate {
             let image = NSImage(systemSymbolName: "rectangle.stack", accessibilityDescription: "AltSwitch")
             image?.isTemplate = true
             button.image = image
-            button.toolTip = "AltSwitch — 窗口切换与触控板手势"
+            button.toolTip = L10n.t("statusbar.tooltip")
         }
 
         let menu = NSMenu()
         menu.delegate = self
 
-        let switchItem = NSMenuItem(title: "切换窗口", action: #selector(openSwitcher), keyEquivalent: "")
+        let switchItem = NSMenuItem(title: L10n.t("menu.switchWindow"), action: #selector(openSwitcher), keyEquivalent: "")
         switchItem.target = self
         menu.addItem(switchItem)
         switcherItem = switchItem
 
-        let settingsItem = NSMenuItem(title: "设置…", action: #selector(openSettings), keyEquivalent: ",")
+        let settingsItem = NSMenuItem(title: L10n.t("menu.settings"), action: #selector(openSettings), keyEquivalent: ",")
         settingsItem.target = self
         menu.addItem(settingsItem)
+        self.settingsItem = settingsItem
 
-        let restartItem = NSMenuItem(title: "重启手势引擎", action: #selector(restartGestureEngine), keyEquivalent: "")
+        let restartItem = NSMenuItem(title: L10n.t("menu.restartGestureEngine"), action: #selector(restartGestureEngine), keyEquivalent: "")
         restartItem.target = self
         menu.addItem(restartItem)
+        self.restartItem = restartItem
 
         menu.addItem(.separator())
 
-        let hotkeyItem = NSMenuItem(title: "快捷键", action: nil, keyEquivalent: "")
+        let hotkeyItem = NSMenuItem(title: L10n.t("menu.hotkey"), action: nil, keyEquivalent: "")
         hotkeyItem.isEnabled = false
         menu.addItem(hotkeyItem)
         self.hotkeyItem = hotkeyItem
 
-        let permissionItem = NSMenuItem(title: "辅助功能权限", action: #selector(openPermissions), keyEquivalent: "")
+        let permissionItem = NSMenuItem(title: L10n.t("menu.accessibility"), action: #selector(openPermissions), keyEquivalent: "")
         permissionItem.target = self
         menu.addItem(permissionItem)
         self.permissionItem = permissionItem
 
-        let engineItem = NSMenuItem(title: "手势引擎", action: nil, keyEquivalent: "")
+        let engineItem = NSMenuItem(title: L10n.t("menu.gestureEngine"), action: nil, keyEquivalent: "")
         engineItem.isEnabled = false
         menu.addItem(engineItem)
         self.engineItem = engineItem
 
         menu.addItem(.separator())
 
-        let quitItem = NSMenuItem(title: "退出 AltSwitch", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let quitItem = NSMenuItem(title: L10n.t("menu.quit"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         quitItem.target = NSApp
         menu.addItem(quitItem)
+        self.quitItem = quitItem
 
         statusItem.menu = menu
+
+        configStore.$config
+            .map(\.language)
+            .removeDuplicates()
+            .dropFirst()
+            .sink { [weak self] language in
+                L10n.language = language
+                DispatchQueue.main.async {
+                    self?.applyLocalizedTitles()
+                }
+            }
+            .store(in: &cancellables)
+    }
+
+    private func applyLocalizedTitles() {
+        statusItem.button?.toolTip = L10n.t("statusbar.tooltip")
+        switcherItem?.title = L10n.t("menu.switchWindow")
+        settingsItem?.title = L10n.t("menu.settings")
+        restartItem?.title = L10n.t("menu.restartGestureEngine")
+        hotkeyItem?.title = L10n.t("menu.hotkey")
+        permissionItem?.title = L10n.t("menu.accessibility")
+        engineItem?.title = L10n.t("menu.gestureEngine")
+        quitItem?.title = L10n.t("menu.quit")
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
+        applyLocalizedTitles()
         let hotkey = configStore.config.hotkey.displayString
-        switcherItem?.title = "切换窗口（\(hotkey)）"
-        hotkeyItem?.title = "全局快捷键：\(hotkey)（\(status.hotkeyRegistered ? "已生效" : "未生效")）"
-        permissionItem?.title = "辅助功能权限：\(status.accessibilityTrusted ? "已授权" : "未授权（点击设置）")"
+        switcherItem?.title = L10n.t("menu.switchWindowWithHotkey", hotkey)
+        hotkeyItem?.title = L10n.t(
+            "menu.hotkeyWithValue",
+            hotkey,
+            status.hotkeyRegistered ? L10n.t("status.active") : L10n.t("status.inactive")
+        )
+        permissionItem?.title = status.accessibilityTrusted
+            ? L10n.t("menu.accessibilityGranted")
+            : L10n.t("menu.accessibilityDenied")
         if gestureService.isRunning {
-            engineItem?.title = "手势引擎：运行中（\(gestureService.deviceCount) 个触控板）"
+            engineItem?.title = L10n.count(gestureService.deviceCount, key: "menu.gestureEngineRunning")
         } else {
-            engineItem?.title = "手势引擎：未运行"
+            engineItem?.title = L10n.t("menu.gestureEngineStopped")
         }
     }
 

@@ -59,22 +59,22 @@ struct SettingsView: View {
             switch prompt {
             case .all:
                 return Alert(
-                    title: Text("恢复默认设置？"),
-                    message: Text("快捷键、全部手势、切换行为和外观都会恢复为初始值，此操作无法撤销。"),
-                    primaryButton: .destructive(Text("恢复默认")) {
+                    title: Text(L10n.t("dialog.resetAll.title")),
+                    message: Text(L10n.t("dialog.resetAll.message")),
+                    primaryButton: .destructive(Text(L10n.t("common.restoreDefault"))) {
                         status.isRecordingHotkey = false
                         configStore.resetToDefaults()
                     },
-                    secondaryButton: .cancel(Text("取消"))
+                    secondaryButton: .cancel(Text(L10n.t("common.cancel")))
                 )
             case .gestures:
                 return Alert(
-                    title: Text("恢复默认手势？"),
-                    message: Text("将恢复为“三指下滑最小化当前窗口”“三指上滑打开调度中心”和“三指左右滑动跟手切换窗口”，自定义手势会被移除。"),
-                    primaryButton: .destructive(Text("恢复默认手势")) {
+                    title: Text(L10n.t("dialog.resetGestures.title")),
+                    message: Text(L10n.t("dialog.resetGestures.message")),
+                    primaryButton: .destructive(Text(L10n.t("common.restoreDefaultGestures"))) {
                         configStore.config.gestures = GestureBinding.defaults
                     },
-                    secondaryButton: .cancel(Text("取消"))
+                    secondaryButton: .cancel(Text(L10n.t("common.cancel")))
                 )
             }
         }
@@ -92,7 +92,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("AltSwitch")
                     .font(.system(size: 18, weight: .bold))
-                Text("窗口切换器与可自定义的触控板手势")
+                Text(L10n.t("settings.header.subtitle"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -143,7 +143,7 @@ struct SettingsView: View {
             hotkeyRecorder.stop()
         }
         hotkeyRecorder.onInvalid = {
-            status.hotkeyRecordingMessage = "请同时按下 ⌘、⌥ 或 ⌃ 中的至少一个修饰键（仅 Shift 不够）。"
+            status.hotkeyRecordingMessage = L10n.t("settings.hotkey.recordingInvalid")
         }
     }
 
@@ -163,9 +163,30 @@ struct SettingsView: View {
 
     private var generalTab: some View {
         VStack(alignment: .leading, spacing: 16) {
-            SettingsCard(title: "窗口切换快捷键") {
+            SettingsCard(title: L10n.t("settings.language.title")) {
+                settingRow(L10n.t("settings.language.label")) {
+                    Picker("", selection: Binding(
+                        get: { configStore.config.language },
+                        set: { newLanguage in
+                            L10n.language = newLanguage
+                            configStore.config.language = newLanguage
+                        }
+                    )) {
+                        ForEach(AppLanguage.allCases) { language in
+                            Text(language.displayName).tag(language)
+                        }
+                    }
+                    .labelsHidden()
+                    .frame(width: 240)
+                }
+                Text(L10n.t("settings.language.note"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            SettingsCard(title: L10n.t("settings.hotkey.cardTitle")) {
                 HStack(spacing: 12) {
-                    Text("全局快捷键")
+                    Text(L10n.t("settings.hotkey.globalShortcut"))
                     Text(configStore.config.hotkey.displayString)
                         .font(.system(size: 13, weight: .semibold, design: .rounded))
                         .padding(.horizontal, 10)
@@ -173,22 +194,22 @@ struct SettingsView: View {
                         .background(Capsule().fill(Color.accentColor.opacity(0.14)))
                     Spacer()
                     if status.isRecordingHotkey {
-                        Button("取消录制") {
+                        Button(L10n.t("settings.hotkey.cancelRecording")) {
                             cancelHotkeyRecording()
                         }
                     } else {
-                        Button("录制快捷键") {
+                        Button(L10n.t("settings.hotkey.record")) {
                             beginHotkeyRecording()
                         }
                     }
-                    Button("恢复默认") {
+                    Button(L10n.t("common.restoreDefault")) {
                         cancelHotkeyRecording()
                         configStore.config.hotkey = HotkeyConfig()
                     }
                     .disabled(configStore.config.hotkey == HotkeyConfig() && !status.isRecordingHotkey)
                 }
                 if status.isRecordingHotkey {
-                    Label("请按下新的组合键（至少包含 ⌘、⌥、⌃ 之一），按 Esc 取消。", systemImage: "keyboard.badge.ellipsis")
+                    Label(L10n.t("settings.hotkey.recordingPrompt"), systemImage: "keyboard.badge.ellipsis")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -200,19 +221,19 @@ struct SettingsView: View {
                 hotkeyStatusLine
             }
 
-            SettingsCard(title: "切换行为") {
-                Toggle("包含最小化窗口", isOn: $configStore.config.switcher.includeMinimizedWindows)
+            SettingsCard(title: L10n.t("settings.behavior.cardTitle")) {
+                Toggle(L10n.t("settings.behavior.includeMinimized"), isOn: $configStore.config.switcher.includeMinimizedWindows)
                     .toggleStyle(.switch)
-                Toggle("列表循环选择（到达末尾后回到开头）", isOn: $configStore.config.switcher.wrapSelection)
+                Toggle(L10n.t("settings.behavior.wrap"), isOn: $configStore.config.switcher.wrapSelection)
                     .toggleStyle(.switch)
-                Toggle("松开修饰键时确认切换", isOn: $configStore.config.switcher.confirmOnModifierRelease)
+                Toggle(L10n.t("settings.behavior.confirmOnRelease"), isOn: $configStore.config.switcher.confirmOnModifierRelease)
                     .toggleStyle(.switch)
-                Text("关闭后，按快捷键打开的切换器不会随修饰键松开而关闭；按 ↵、点击窗口或按 Esc 结束。")
+                Text(L10n.t("settings.behavior.confirmOnRelease.note"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
-            SettingsCard(title: "配置文件") {
+            SettingsCard(title: L10n.t("settings.config.cardTitle")) {
                 HStack(spacing: 10) {
                     Text(configStore.configFileURL.path)
                         .font(.system(size: 11, design: .monospaced))
@@ -221,14 +242,14 @@ struct SettingsView: View {
                         .truncationMode(.middle)
                         .textSelection(.enabled)
                     Spacer()
-                    Button("在 Finder 中显示") {
+                    Button(L10n.t("common.showInFinder")) {
                         NSWorkspace.shared.activateFileViewerSelecting([configStore.configFileURL])
                     }
-                    Button("恢复默认设置…") {
+                    Button(L10n.t("settings.config.restoreAll")) {
                         uiState.resetPrompt = .all
                     }
                 }
-                Text("配置保存为 JSON，可直接编辑；修改后重启 AltSwitch 或在“权限与关于”中重新加载。")
+                Text(L10n.t("settings.config.note"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -238,15 +259,15 @@ struct SettingsView: View {
     @ViewBuilder
     private var hotkeyStatusLine: some View {
         if status.isRecordingHotkey {
-            Label("录制中，全局快捷键已暂时停用。", systemImage: "pause.circle.fill")
+            Label(L10n.t("settings.hotkey.recordingPaused"), systemImage: "pause.circle.fill")
                 .font(.caption)
                 .foregroundStyle(.orange)
         } else if status.hotkeyRegistered {
-            Label("快捷键已生效。", systemImage: "checkmark.circle.fill")
+            Label(L10n.t("settings.hotkey.active"), systemImage: "checkmark.circle.fill")
                 .font(.caption)
                 .foregroundStyle(.green)
         } else {
-            Label(status.hotkeyError ?? "快捷键尚未生效。", systemImage: "exclamationmark.triangle.fill")
+            Label(status.hotkeyError ?? L10n.t("settings.hotkey.inactive"), systemImage: "exclamationmark.triangle.fill")
                 .font(.caption)
                 .foregroundStyle(.orange)
         }
@@ -256,29 +277,29 @@ struct SettingsView: View {
 
     private var appearanceTab: some View {
         VStack(alignment: .leading, spacing: 16) {
-            SettingsCard(title: "布局与主题") {
-                settingRow("外观主题") {
+            SettingsCard(title: L10n.t("settings.appearance.cardTitle")) {
+                settingRow(L10n.t("settings.appearance.theme")) {
                     Picker("", selection: $configStore.config.appearance.theme) {
                         ForEach(ThemeOption.allCases) { Text($0.displayName).tag($0) }
                     }
                     .labelsHidden()
                     .frame(width: 240)
                 }
-                settingRow("布局") {
+                settingRow(L10n.t("settings.appearance.layout")) {
                     Picker("", selection: $configStore.config.appearance.layout) {
                         ForEach(SwitcherLayout.allCases) { Text($0.displayName).tag($0) }
                     }
                     .labelsHidden()
                     .frame(width: 240)
                 }
-                settingRow("显示内容") {
+                settingRow(L10n.t("settings.appearance.content")) {
                     Picker("", selection: $configStore.config.appearance.contentMode) {
                         ForEach(SwitcherContentMode.allCases) { Text($0.displayName).tag($0) }
                     }
                     .labelsHidden()
                     .frame(width: 240)
                 }
-                settingRow("显示位置") {
+                settingRow(L10n.t("settings.appearance.position")) {
                     Picker("", selection: $configStore.config.appearance.panelPosition) {
                         ForEach(PanelPosition.allCases) { Text($0.displayName).tag($0) }
                     }
@@ -289,24 +310,24 @@ struct SettingsView: View {
                 Divider()
 
                 if configStore.config.appearance.layout == .grid {
-                    settingRow("每行列数") {
+                    settingRow(L10n.t("settings.appearance.columns")) {
                         Stepper(value: $configStore.config.appearance.columns, in: 2...8) {
-                            Text("\(configStore.config.appearance.columns) 列")
+                            Text(L10n.t("settings.appearance.columns.value", String(configStore.config.appearance.columns)))
                                 .monospacedDigit()
-                                .frame(width: 54, alignment: .trailing)
+                                .frame(minWidth: 54, alignment: .trailing)
                         }
                         .frame(width: 240, alignment: .trailing)
                     }
-                    settingRow("最多显示行数") {
+                    settingRow(L10n.t("settings.appearance.rows")) {
                         Stepper(value: $configStore.config.appearance.maxRows, in: 1...5) {
-                            Text("\(configStore.config.appearance.maxRows) 行")
+                            Text(L10n.count(configStore.config.appearance.maxRows, key: "settings.appearance.rows.value"))
                                 .monospacedDigit()
-                                .frame(width: 54, alignment: .trailing)
+                                .frame(minWidth: 54, alignment: .trailing)
                         }
                         .frame(width: 240, alignment: .trailing)
                     }
                 } else {
-                    settingRow("列表宽度") {
+                    settingRow(L10n.t("settings.appearance.listWidth")) {
                         sliderWithValue(
                             value: $configStore.config.appearance.listWidth,
                             range: 320...720,
@@ -316,7 +337,7 @@ struct SettingsView: View {
                     }
                 }
                 if configStore.config.appearance.contentMode == .windowThumbnail {
-                    settingRow("缩略图宽度") {
+                    settingRow(L10n.t("settings.appearance.thumbnailWidth")) {
                         sliderWithValue(
                             value: $configStore.config.appearance.thumbnailWidth,
                             range: 100...280,
@@ -325,7 +346,7 @@ struct SettingsView: View {
                         )
                     }
                 } else {
-                    settingRow("窗口图标大小") {
+                    settingRow(L10n.t("settings.appearance.iconSize")) {
                         sliderWithValue(
                             value: $configStore.config.appearance.iconSize,
                             range: 40...128,
@@ -337,45 +358,45 @@ struct SettingsView: View {
             }
 
             if configStore.config.appearance.contentMode == .windowThumbnail {
-                SettingsCard(title: "实时窗口缩略图权限") {
+                SettingsCard(title: L10n.t("settings.thumbnailPermission.cardTitle")) {
                     HStack(spacing: 10) {
                         Image(systemName: status.screenRecordingGranted ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                             .foregroundStyle(status.screenRecordingGranted ? Color.green : Color.orange)
                             .font(.system(size: 15))
                         Text(status.screenRecordingGranted
-                             ? "屏幕录制权限已授权，切换器打开期间会持续刷新窗口画面。"
-                             : "需要“屏幕录制”权限才能显示窗口画面；未授权或窗口无法捕获时会回退为应用图标。")
+                             ? L10n.t("settings.thumbnailPermission.granted")
+                             : L10n.t("settings.thumbnailPermission.missing"))
                             .font(.system(size: 12.5))
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 8)
                         if !status.screenRecordingGranted {
-                            Button("请求授权") {
+                            Button(L10n.t("common.requestPermission")) {
                                 PermissionsManager.requestScreenRecordingIfNeeded()
                                 status.screenRecordingGranted = PermissionsManager.isScreenRecordingGranted
                             }
-                            Button("打开系统设置") {
+                            Button(L10n.t("common.openSystemSettings")) {
                                 PermissionsManager.openScreenRecordingSettings()
                             }
                         }
                     }
-                    Text("授权后如未立即生效，请退出并重新启动 AltSwitch。")
+                    Text(L10n.t("settings.thumbnailPermission.restartNote"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
 
-            SettingsCard(title: "文字与提示") {
-                Toggle("显示窗口标题", isOn: $configStore.config.appearance.showTitles)
+            SettingsCard(title: L10n.t("settings.text.cardTitle")) {
+                Toggle(L10n.t("settings.text.showTitles"), isOn: $configStore.config.appearance.showTitles)
                     .toggleStyle(.switch)
-                Toggle("同时显示应用名称", isOn: $configStore.config.appearance.showAppNames)
+                Toggle(L10n.t("settings.text.showAppNames"), isOn: $configStore.config.appearance.showAppNames)
                     .toggleStyle(.switch)
                     .disabled(!configStore.config.appearance.showTitles)
-                Toggle("在底部显示操作提示", isOn: $configStore.config.appearance.showHints)
+                Toggle(L10n.t("settings.text.showHints"), isOn: $configStore.config.appearance.showHints)
                     .toggleStyle(.switch)
             }
 
-            SettingsCard(title: "面板样式") {
-                settingRow("背景不透明度") {
+            SettingsCard(title: L10n.t("settings.panel.cardTitle")) {
+                settingRow(L10n.t("settings.panel.opacity")) {
                     sliderWithValue(
                         value: $configStore.config.appearance.backgroundOpacity,
                         range: 0.35...1.0,
@@ -383,7 +404,7 @@ struct SettingsView: View {
                         text: "\(Int((configStore.config.appearance.backgroundOpacity * 100).rounded()))%"
                     )
                 }
-                settingRow("圆角") {
+                settingRow(L10n.t("settings.panel.cornerRadius")) {
                     sliderWithValue(
                         value: $configStore.config.appearance.cornerRadius,
                         range: 8...32,
@@ -391,15 +412,15 @@ struct SettingsView: View {
                         text: "\(Int(configStore.config.appearance.cornerRadius)) pt"
                     )
                 }
-                settingRow("打开动画时长") {
+                settingRow(L10n.t("settings.panel.animation")) {
                     sliderWithValue(
                         value: $configStore.config.appearance.animationSpeed,
                         range: 0...0.5,
                         step: 0.01,
-                        text: String(format: "%.2f 秒", configStore.config.appearance.animationSpeed)
+                        text: L10n.t("settings.panel.animationValue", String(format: "%.2f", configStore.config.appearance.animationSpeed))
                     )
                 }
-                Text("外观修改会在下次打开切换器时生效；实时窗口缩略图会在切换器打开期间持续刷新窗口内容。")
+                Text(L10n.t("settings.appearance.note"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -440,22 +461,22 @@ struct SettingsView: View {
                 conflictCard
             }
             HStack(spacing: 10) {
-                Text("手势列表")
+                Text(L10n.t("settings.gestures.listTitle"))
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.secondary)
-                Text("\(configStore.config.gestures.count) 项")
+                Text(L10n.count(configStore.config.gestures.count, key: "settings.gestures.count"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button("恢复默认手势") {
+                Button(L10n.t("common.restoreDefaultGestures")) {
                     uiState.resetPrompt = .gestures
                 }
-                Button("添加手势") {
+                Button(L10n.t("settings.gestures.add")) {
                     addGesture()
                 }
             }
             if configStore.config.gestures.isEmpty {
-                Text("还没有手势。点击“添加手势”创建一个，例如：三指上滑 → 打开调度中心。")
+                Text(L10n.t("settings.gestures.empty"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.vertical, 8)
@@ -468,7 +489,7 @@ struct SettingsView: View {
                     )
                 }
             }
-            Text("手势只在手指实际接触触控板时识别；位移和速度同时达到阈值才会触发。左右“跟手切换”在抬手时打开高亮窗口；同一手指数下它会占用左右方向并优先于左右触发动作，重复手势仅第一条生效。")
+            Text(L10n.t("settings.gestures.note"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -476,27 +497,31 @@ struct SettingsView: View {
     }
 
     private var gestureEngineCard: some View {
-        SettingsCard(title: "手势引擎") {
+        SettingsCard(title: L10n.t("settings.gestures.engine.title")) {
             HStack(alignment: .center, spacing: 10) {
                 Circle()
                     .fill(gestureService.isRunning ? Color.green : Color.orange)
                     .frame(width: 9, height: 9)
                 VStack(alignment: .leading, spacing: 3) {
                     if gestureService.isRunning {
-                        Text("运行中 · 已连接 \(gestureService.deviceCount) 个触控板设备")
+                        Text(L10n.count(gestureService.deviceCount, key: "settings.gestures.engine.running"))
                             .font(.system(size: 13, weight: .medium))
                     } else {
-                        Text(gestureService.lastError.map { "未运行：\($0)" } ?? "未运行")
+                        Text(gestureService.lastError.map { L10n.t("settings.gestures.engine.notRunningWithError", $0) } ?? L10n.t("common.notRunning"))
                             .font(.system(size: 13, weight: .medium))
                             .foregroundStyle(.orange)
                     }
-                    Text("当前接触手指：\(gestureService.activeFingerCount) · 最近识别：\(gestureService.lastMatchDescription)")
+                    Text(L10n.t(
+                        "settings.gestures.engine.status",
+                        String(gestureService.activeFingerCount),
+                        gestureService.lastMatchDescription
+                    ))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
                 }
                 Spacer()
-                Button("重启引擎") {
+                Button(L10n.t("common.restartEngine")) {
                     gestureService.stop()
                     gestureService.start()
                 }
@@ -506,7 +531,7 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.orange)
             }
-            Text("在触控板上实际接触并滑动，可在这里看到手指数量与最近识别结果。默认使用三指：下滑最小化、上滑调度中心、左右滑动跟手切换窗口。")
+            Text(L10n.t("settings.gestures.engine.note"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -518,18 +543,18 @@ struct SettingsView: View {
                 .foregroundStyle(.orange)
                 .padding(.top, 1)
             VStack(alignment: .leading, spacing: 6) {
-                Text("可能被系统手势抢占")
+                Text(L10n.t("settings.gestures.systemConflict.title"))
                     .font(.system(size: 13, weight: .semibold))
                 ForEach(conflictNotes, id: \.self) { note in
                     Text("· \(note)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
-                Text("本程序只能监听原始触摸，无法阻止系统响应已开启的手势。请到“系统设置 > 触控板 > 更多手势”关闭冲突的“调度中心 / App Exposé”手势，或改用其他手指数。")
+                Text(L10n.t("settings.gestures.systemConflict.note"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("打开触控板设置") {
+                Button(L10n.t("settings.gestures.systemConflict.openTrackpad")) {
                     if let url = URL(string: "x-apple.systempreferences:com.apple.preference.trackpad") {
                         NSWorkspace.shared.open(url)
                     }
@@ -580,90 +605,92 @@ struct SettingsView: View {
 
     private var permissionsTab: some View {
         VStack(alignment: .leading, spacing: 16) {
-            SettingsCard(title: "辅助功能权限") {
+            SettingsCard(title: L10n.t("settings.permissions.accessibility.title")) {
                 HStack(spacing: 10) {
                     Image(systemName: status.accessibilityTrusted ? "checkmark.shield.fill" : "exclamationmark.shield.fill")
                         .foregroundStyle(status.accessibilityTrusted ? Color.green : Color.orange)
                         .font(.system(size: 16))
-                    Text(status.accessibilityTrusted ? "已授权" : "未授权")
+                    Text(status.accessibilityTrusted ? L10n.t("common.authorized") : L10n.t("common.notAuthorized"))
                         .font(.system(size: 13, weight: .semibold))
                     Spacer()
-                    Button("重新检测") {
+                    Button(L10n.t("common.recheck")) {
                         status.accessibilityTrusted = PermissionsManager.isAccessibilityTrusted
                     }
-                    Button("请求授权") {
+                    Button(L10n.t("common.requestPermission")) {
                         PermissionsManager.promptAccessibilityIfNeeded()
                         status.accessibilityTrusted = PermissionsManager.isAccessibilityTrusted
                     }
-                    Button("打开系统设置") {
+                    Button(L10n.t("common.openSystemSettings")) {
                         PermissionsManager.openAccessibilitySettings()
                     }
                 }
-                Text("用于读取窗口列表、切换到指定窗口、最小化当前窗口以及发送系统快捷键。首次授权后如果状态没有更新，请退出并重新打开 AltSwitch。")
+                Text(L10n.t("settings.permissions.accessibility.note"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            SettingsCard(title: "屏幕录制权限") {
+            SettingsCard(title: L10n.t("settings.permissions.screenRecording.title")) {
                 HStack(spacing: 10) {
                     Image(systemName: status.screenRecordingGranted ? "record.circle.fill" : "record.circle")
                         .foregroundStyle(status.screenRecordingGranted ? Color.green : Color.orange)
                         .font(.system(size: 16))
-                    Text(status.screenRecordingGranted ? "已授权" : "未授权")
+                    Text(status.screenRecordingGranted ? L10n.t("common.authorized") : L10n.t("common.notAuthorized"))
                         .font(.system(size: 13, weight: .semibold))
                     Spacer()
-                    Button("重新检测") {
+                    Button(L10n.t("common.recheck")) {
                         status.screenRecordingGranted = PermissionsManager.isScreenRecordingGranted
                     }
-                    Button("请求授权") {
+                    Button(L10n.t("common.requestPermission")) {
                         PermissionsManager.requestScreenRecordingIfNeeded()
                         status.screenRecordingGranted = PermissionsManager.isScreenRecordingGranted
                     }
-                    Button("打开系统设置") {
+                    Button(L10n.t("common.openSystemSettings")) {
                         PermissionsManager.openScreenRecordingSettings()
                     }
                 }
-                Text("仅“实时窗口缩略图”显示模式需要此权限；应用图标模式、窗口切换和手势功能都不需要屏幕录制。授权后如未生效，请退出并重新启动 AltSwitch。")
+                Text(L10n.t("settings.permissions.screenRecording.note"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            SettingsCard(title: "触控板手势引擎") {
+            SettingsCard(title: L10n.t("settings.permissions.engine.title")) {
                 HStack(spacing: 10) {
                     Image(systemName: gestureService.isRunning ? "hand.draw.fill" : "hand.raised.slash")
                         .foregroundStyle(gestureService.isRunning ? Color.green : Color.orange)
                         .font(.system(size: 15))
-                    Text(gestureService.isRunning ? "私有触摸监听运行中（\(gestureService.deviceCount) 个设备）" : (gestureService.lastError ?? "未运行"))
+                    Text(gestureService.isRunning
+                         ? L10n.count(gestureService.deviceCount, key: "settings.permissions.engine.running")
+                         : (gestureService.lastError ?? L10n.t("common.notRunning")))
                         .font(.system(size: 13, weight: .medium))
                     Spacer()
-                    Button("重启引擎") {
+                    Button(L10n.t("common.restartEngine")) {
                         gestureService.stop()
                         gestureService.start()
                     }
                 }
-                Text("手势识别不依赖屏幕录制权限。如果重启后仍收不到触摸帧，可在“系统设置 > 隐私与安全性 > 输入监控”中检查 AltSwitch 是否被允许。")
+                Text(L10n.t("settings.permissions.engine.note"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            SettingsCard(title: "关于 AltSwitch") {
+            SettingsCard(title: L10n.t("settings.about.title")) {
                 HStack(spacing: 10) {
-                    Text("版本")
+                    Text(L10n.t("settings.about.version"))
                         .foregroundStyle(.secondary)
                     Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1.0")
                         .font(.system(size: 12, design: .monospaced))
                     Spacer()
-                    Button("在 Finder 中显示配置文件") {
+                    Button(L10n.t("settings.about.showConfig")) {
                         NSWorkspace.shared.activateFileViewerSelecting([configStore.configFileURL])
                     }
-                    Button("重新加载配置") {
+                    Button(L10n.t("settings.about.reloadConfig")) {
                         configStore.reloadFromDisk()
                     }
                 }
-                Text("窗口切换器（应用图标 / 实时窗口缩略图）+ 可自定义的触控板手势。跨 Space 专项优化、多套配置、登录时启动等会在后续阶段补充。")
+                Text(L10n.t("settings.about.note"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -723,7 +750,7 @@ private struct GestureBindingEditor: View {
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(binding.isEnabled ? Color.primary : Color.secondary)
                 if isConflicting {
-                    Label("手势冲突，仅部分生效", systemImage: "exclamationmark.triangle.fill")
+                    Label(L10n.t("settings.gesture.conflict"), systemImage: "exclamationmark.triangle.fill")
                         .font(.caption)
                         .foregroundStyle(.orange)
                 }
@@ -734,10 +761,10 @@ private struct GestureBindingEditor: View {
                     Image(systemName: "trash")
                 }
                 .buttonStyle(.borderless)
-                .help("删除手势")
+                .help(L10n.t("settings.gesture.delete"))
             }
 
-            Picker("手势类型", selection: $binding.mode) {
+            Picker(L10n.t("settings.gesture.mode"), selection: $binding.mode) {
                 ForEach(GestureMode.allCases) { mode in
                     Text(mode.displayName).tag(mode)
                 }
@@ -768,14 +795,14 @@ private struct GestureBindingEditor: View {
     @ViewBuilder
     private var actionSettings: some View {
         HStack(spacing: 12) {
-            Picker("手指数", selection: $binding.fingerCount) {
+            Picker(L10n.t("settings.gesture.fingers"), selection: $binding.fingerCount) {
                 ForEach(Array(3...5), id: \.self) { count in
-                    Text("\(count) 指").tag(count)
+                    Text(L10n.t("settings.gesture.fingers.value", String(count))).tag(count)
                 }
             }
             .frame(width: 160)
 
-            Picker("方向", selection: $binding.direction) {
+            Picker(L10n.t("settings.gesture.direction"), selection: $binding.direction) {
                 ForEach(SwipeDirection.allCases) { direction in
                     Label(direction.displayName, systemImage: direction.symbolName).tag(direction)
                 }
@@ -785,7 +812,7 @@ private struct GestureBindingEditor: View {
             Spacer(minLength: 0)
         }
 
-        Picker("执行动作", selection: $binding.action) {
+        Picker(L10n.t("settings.gesture.action"), selection: $binding.action) {
             ForEach(GestureAction.allCases) { action in
                 Label(action.displayName, systemImage: action.symbolName).tag(action)
             }
@@ -794,22 +821,22 @@ private struct GestureBindingEditor: View {
 
         LazyVGrid(columns: parameterColumns, alignment: .leading, spacing: 10) {
             parameterSlider(
-                title: "触发距离 \(Int((binding.distanceThreshold * 100).rounded()))%",
-                help: "累计位移达到触控板高度的该比例时触发",
+                title: L10n.t("settings.gesture.triggerDistance", "\(Int((binding.distanceThreshold * 100).rounded()))%"),
+                help: L10n.t("settings.gesture.triggerDistance.help"),
                 value: $binding.distanceThreshold,
                 range: 0.04...0.40,
                 step: 0.01
             )
             parameterSlider(
-                title: "最低速度 \(String(format: "%.2f", binding.minimumVelocity))",
-                help: "归一化位移/秒；设为 0 可关闭速度限制",
+                title: L10n.t("settings.gesture.minVelocity", String(format: "%.2f", binding.minimumVelocity)),
+                help: L10n.t("settings.gesture.minVelocity.help"),
                 value: $binding.minimumVelocity,
                 range: 0...2.0,
                 step: 0.05
             )
             parameterSlider(
-                title: "冷却 \(String(format: "%.1f", binding.cooldown)) 秒",
-                help: "触发后需抬手并等待该时长才能再次触发",
+                title: L10n.t("settings.gesture.cooldown", String(format: "%.1f", binding.cooldown)),
+                help: L10n.t("settings.gesture.cooldown.help"),
                 value: $binding.cooldown,
                 range: 0.1...2.0,
                 step: 0.1
@@ -820,45 +847,45 @@ private struct GestureBindingEditor: View {
     @ViewBuilder
     private var swipeSwitcherSettings: some View {
         HStack(spacing: 12) {
-            Picker("手指数", selection: $binding.fingerCount) {
+            Picker(L10n.t("settings.gesture.fingers"), selection: $binding.fingerCount) {
                 ForEach(Array(3...5), id: \.self) { count in
-                    Text("\(count) 指").tag(count)
+                    Text(L10n.t("settings.gesture.fingers.value", String(count))).tag(count)
                 }
             }
             .frame(width: 160)
             Spacer(minLength: 0)
         }
 
-        Text("左右滑动打开切换器，高亮项随手指左右移动；所有手指抬起时打开当前高亮的窗口，按 Esc 取消。")
+        Text(L10n.t("settings.gesture.swipe.note"))
             .font(.caption)
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
 
         LazyVGrid(columns: parameterColumns, alignment: .leading, spacing: 10) {
             parameterSlider(
-                title: "激活距离 \(Int((binding.distanceThreshold * 100).rounded()))%",
-                help: "横向滑动超过触控板宽度的该比例后打开切换器",
+                title: L10n.t("settings.gesture.activationDistance", "\(Int((binding.distanceThreshold * 100).rounded()))%"),
+                help: L10n.t("settings.gesture.activationDistance.help"),
                 value: $binding.distanceThreshold,
                 range: 0.015...0.15,
                 step: 0.005
             )
             parameterSlider(
-                title: "每格距离 \(Int((binding.stepDistance * 100).rounded()))%",
-                help: "激活后手指再横向移动该比例的距离，选择移动一格",
+                title: L10n.t("settings.gesture.stepDistance", "\(Int((binding.stepDistance * 100).rounded()))%"),
+                help: L10n.t("settings.gesture.stepDistance.help"),
                 value: $binding.stepDistance,
                 range: 0.015...0.15,
                 step: 0.005
             )
             parameterSlider(
-                title: "最低速度 \(String(format: "%.2f", binding.minimumVelocity))（0 为关闭）",
-                help: "归一化位移/秒；设为 0 可关闭速度限制",
+                title: L10n.t("settings.gesture.minVelocityZero", String(format: "%.2f", binding.minimumVelocity)),
+                help: L10n.t("settings.gesture.minVelocity.help"),
                 value: $binding.minimumVelocity,
                 range: 0...2.0,
                 step: 0.05
             )
             parameterSlider(
-                title: "冷却 \(String(format: "%.1f", binding.cooldown)) 秒",
-                help: "松手打开窗口后，等待该时长才能再次触发",
+                title: L10n.t("settings.gesture.cooldown", String(format: "%.1f", binding.cooldown)),
+                help: L10n.t("settings.gesture.cooldownSwipe.help"),
                 value: $binding.cooldown,
                 range: 0.1...2.0,
                 step: 0.1

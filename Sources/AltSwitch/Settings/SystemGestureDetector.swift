@@ -16,16 +16,16 @@ enum SystemGestureDetector {
         let appExpose = intPreference("showAppExposeGestureEnabled", domain: "com.apple.dock")
 
         if let threeFinger, threeFinger != 0 {
-            notes.append("系统“三指上下滑”手势处于开启状态")
+            notes.append(L10n.t("systemGesture.threeFingerVertical"))
         }
         if let fourFinger, fourFinger != 0 {
-            notes.append("系统“四指上下滑”手势处于开启状态")
+            notes.append(L10n.t("systemGesture.fourFingerVertical"))
         }
         if missionControl == 1 || appExpose == 1 {
             var names: [String] = []
-            if missionControl == 1 { names.append("调度中心") }
-            if appExpose == 1 { names.append("App Exposé") }
-            notes.append("系统“\(names.joined(separator: " / "))”触控板手势处于开启状态")
+            if missionControl == 1 { names.append(L10n.t("systemGesture.missionControl")) }
+            if appExpose == 1 { names.append(L10n.t("systemGesture.appExpose")) }
+            notes.append(L10n.t("systemGesture.verticalEnabled", names.joined(separator: " / ")))
         }
         return notes
     }

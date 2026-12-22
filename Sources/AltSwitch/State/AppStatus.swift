@@ -12,10 +12,10 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .general: return "通用"
-        case .appearance: return "外观"
-        case .gestures: return "手势"
-        case .permissions: return "权限与关于"
+        case .general: return L10n.t("tab.general")
+        case .appearance: return L10n.t("tab.appearance")
+        case .gestures: return L10n.t("tab.gestures")
+        case .permissions: return L10n.t("tab.permissions")
         }
     }
 }

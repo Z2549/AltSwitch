@@ -20,6 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        L10n.language = configStore.config.language
         buildMainMenu()
 
         gestureService = GestureService(bindings: configStore.config.gestures)
@@ -131,6 +132,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             .store(in: &cancellables)
 
+        configStore.$config
+            .map(\.language)
+            .removeDuplicates()
+            .dropFirst()
+            .sink { [weak self] language in
+                L10n.language = language
+                self?.buildMainMenu()
+            }
+            .store(in: &cancellables)
+
         status.$isRecordingHotkey
             .removeDuplicates()
             .dropFirst()
@@ -151,7 +162,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard !status.isRecordingHotkey else { return }
         let registered = hotkeyManager.register(hotkey)
         status.hotkeyRegistered = registered
-        status.hotkeyError = registered ? nil : "快捷键 \(hotkey.displayString) 注册失败，可能已被其他应用占用。"
+        status.hotkeyError = registered ? nil : L10n.t("hud.hotkeyRegisterFailed", hotkey.displayString)
     }
 
     private func startPermissionPolling() {
@@ -163,7 +174,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self.status.accessibilityTrusted = trusted
                 AppLog.lifecycle.info("accessibility permission changed: \(trusted, privacy: .public)")
                 if trusted {
-                    FeedbackHUD.shared.show("辅助功能权限已生效", symbolName: "checkmark.shield.fill")
+                    FeedbackHUD.shared.show(L10n.t("hud.accessibilityGranted"), symbolName: "checkmark.shield.fill")
                 }
             }
             let screenRecording = PermissionsManager.isScreenRecordingGranted
@@ -171,7 +182,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self.status.screenRecordingGranted = screenRecording
                 AppLog.lifecycle.info("screen recording permission changed: \(screenRecording, privacy: .public)")
                 if screenRecording {
-                    FeedbackHUD.shared.show("屏幕录制权限已生效", symbolName: "record.circle.fill")
+                    FeedbackHUD.shared.show(L10n.t("hud.screenRecordingGranted"), symbolName: "record.circle.fill")
                 }
             }
         }
@@ -194,6 +205,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let trusted = AXIsProcessTrusted()
         lines.append("accessibilityTrusted=\(trusted)")
         lines.append("screenRecordingTrusted=\(PermissionsManager.isScreenRecordingGranted)")
+        lines.append("language=\(L10n.language.rawValue) resolved=\(L10n.resolvedLanguageCode())")
+        lines.append("localizationSample: tab=\(L10n.t("tab.general")) en=\(L10n.localized("tab.general", language: "en")) zh=\(L10n.localized("tab.general", language: "zh-Hans"))")
         lines.append("contentMode=\(configStore.config.appearance.contentMode.rawValue)")
         lines.append("hotkeyRegistered=\(status.hotkeyRegistered)")
         lines.append("gestureEngineRunning=\(gestureService.isRunning) devices=\(gestureService.deviceCount)")
@@ -263,36 +276,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let appItem = NSMenuItem()
         mainMenu.addItem(appItem)
         let appMenu = NSMenu(title: "AltSwitch")
-        let aboutItem = NSMenuItem(title: "关于 AltSwitch", action: #selector(showAbout), keyEquivalent: "")
+        let aboutItem = NSMenuItem(title: L10n.t("mainMenu.about"), action: #selector(showAbout), keyEquivalent: "")
         aboutItem.target = self
         appMenu.addItem(aboutItem)
-        let settingsItem = NSMenuItem(title: "设置…", action: #selector(openSettingsFromMenu), keyEquivalent: ",")
+        let settingsItem = NSMenuItem(title: L10n.t("menu.settings"), action: #selector(openSettingsFromMenu), keyEquivalent: ",")
         settingsItem.target = self
         appMenu.addItem(settingsItem)
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "隐藏 AltSwitch", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
-        appMenu.addItem(withTitle: "退出 AltSwitch", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: L10n.t("mainMenu.hide"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: L10n.t("menu.quit"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
 
         let editItem = NSMenuItem()
         mainMenu.addItem(editItem)
-        let editMenu = NSMenu(title: "编辑")
-        editMenu.addItem(withTitle: "撤销", action: Selector(("undo:")), keyEquivalent: "z")
-        let redoItem = NSMenuItem(title: "重做", action: Selector(("redo:")), keyEquivalent: "z")
+        let editMenu = NSMenu(title: L10n.t("mainMenu.edit"))
+        editMenu.addItem(withTitle: L10n.t("mainMenu.edit.undo"), action: Selector(("undo:")), keyEquivalent: "z")
+        let redoItem = NSMenuItem(title: L10n.t("mainMenu.edit.redo"), action: Selector(("redo:")), keyEquivalent: "z")
         redoItem.keyEquivalentModifierMask = [.command, .shift]
         editMenu.addItem(redoItem)
         editMenu.addItem(.separator())
-        editMenu.addItem(withTitle: "剪切", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        editMenu.addItem(withTitle: "拷贝", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        editMenu.addItem(withTitle: "粘贴", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        editMenu.addItem(withTitle: "全选", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        editMenu.addItem(withTitle: L10n.t("mainMenu.edit.cut"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        editMenu.addItem(withTitle: L10n.t("mainMenu.edit.copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        editMenu.addItem(withTitle: L10n.t("mainMenu.edit.paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        editMenu.addItem(withTitle: L10n.t("mainMenu.edit.selectAll"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         editItem.submenu = editMenu
 
         let windowItem = NSMenuItem()
         mainMenu.addItem(windowItem)
-        let windowMenu = NSMenu(title: "窗口")
-        windowMenu.addItem(withTitle: "关闭窗口", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        windowMenu.addItem(withTitle: "最小化", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+        let windowMenu = NSMenu(title: L10n.t("mainMenu.window"))
+        windowMenu.addItem(withTitle: L10n.t("mainMenu.window.close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        windowMenu.addItem(withTitle: L10n.t("mainMenu.window.minimize"), action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
         windowItem.submenu = windowMenu
 
         NSApp.mainMenu = mainMenu

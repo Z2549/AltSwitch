@@ -1,0 +1,233 @@
+/* AltSwitch — 简体中文本地化 */
+
+/* Common */
+"common.authorized" = "已授权";
+"common.cancel" = "取消";
+"common.notAuthorized" = "未授权";
+"common.notRunning" = "未运行";
+"common.openSystemSettings" = "打开系统设置";
+"common.recheck" = "重新检测";
+"common.requestPermission" = "请求授权";
+"common.restartEngine" = "重启引擎";
+"common.restoreDefault" = "恢复默认";
+"common.restoreDefaultGestures" = "恢复默认手势";
+"common.showInFinder" = "在 Finder 中显示";
+
+/* Tabs */
+"tab.general" = "通用";
+"tab.appearance" = "外观";
+"tab.gestures" = "手势";
+"tab.permissions" = "权限与关于";
+
+/* Settings window */
+"settings.window.title" = "AltSwitch 设置";
+"settings.header.subtitle" = "窗口切换器与可自定义的触控板手势";
+
+/* Language */
+"language.system" = "跟随系统";
+"settings.language.title" = "界面语言";
+"settings.language.label" = "语言";
+"settings.language.note" = "修改后设置窗口立即生效；菜单栏、主菜单和切换器会在下次打开时使用新语言。";
+
+/* Dialogs */
+"dialog.resetAll.title" = "恢复默认设置？";
+"dialog.resetAll.message" = "快捷键、全部手势、切换行为和外观都会恢复为初始值，此操作无法撤销。";
+"dialog.resetGestures.title" = "恢复默认手势？";
+"dialog.resetGestures.message" = "将恢复为“三指下滑最小化当前窗口”“三指上滑打开调度中心”和“三指左右滑动跟手切换窗口”，自定义手势会被移除。";
+
+/* Hotkey */
+"settings.hotkey.cardTitle" = "窗口切换快捷键";
+"settings.hotkey.globalShortcut" = "全局快捷键";
+"settings.hotkey.record" = "录制快捷键";
+"settings.hotkey.cancelRecording" = "取消录制";
+"settings.hotkey.recordingPrompt" = "请按下新的组合键（至少包含 ⌘、⌥、⌃ 之一），按 Esc 取消。";
+"settings.hotkey.recordingInvalid" = "请同时按下 ⌘、⌥ 或 ⌃ 中的至少一个修饰键（仅 Shift 不够）。";
+"settings.hotkey.recordingPaused" = "录制中，全局快捷键已暂时停用。";
+"settings.hotkey.active" = "快捷键已生效。";
+"settings.hotkey.inactive" = "快捷键尚未生效。";
+"hud.hotkeyRegisterFailed" = "快捷键 %@ 注册失败，可能已被其他应用占用。";
+
+/* Behavior */
+"settings.behavior.cardTitle" = "切换行为";
+"settings.behavior.includeMinimized" = "包含最小化窗口";
+"settings.behavior.wrap" = "列表循环选择（到达末尾后回到开头）";
+"settings.behavior.confirmOnRelease" = "松开修饰键时确认切换";
+"settings.behavior.confirmOnRelease.note" = "关闭后，按快捷键打开的切换器不会随修饰键松开而关闭；按 ↵、点击窗口或按 Esc 结束。";
+
+/* Config file */
+"settings.config.cardTitle" = "配置文件";
+"settings.config.restoreAll" = "恢复默认设置…";
+"settings.config.note" = "配置保存为 JSON，可直接编辑；修改后重启 AltSwitch 或在“权限与关于”中重新加载。";
+"config.loadWarning" = "配置文件无法读取，原文件已备份为 %@，当前已恢复默认设置。";
+
+/* Appearance */
+"settings.appearance.cardTitle" = "布局与主题";
+"settings.appearance.theme" = "外观主题";
+"settings.appearance.layout" = "布局";
+"settings.appearance.content" = "显示内容";
+"settings.appearance.position" = "显示位置";
+"settings.appearance.columns" = "每行列数";
+"settings.appearance.columns.value" = "%@ 列";
+"settings.appearance.rows" = "最多显示行数";
+"settings.appearance.rows.value.one" = "%@ 行";
+"settings.appearance.rows.value.other" = "%@ 行";
+"settings.appearance.listWidth" = "列表宽度";
+"settings.appearance.thumbnailWidth" = "缩略图宽度";
+"settings.appearance.iconSize" = "窗口图标大小";
+"settings.appearance.note" = "外观修改会在下次打开切换器时生效；实时窗口缩略图会在切换器打开期间持续刷新窗口内容。";
+"settings.thumbnailPermission.cardTitle" = "实时窗口缩略图权限";
+"settings.thumbnailPermission.granted" = "屏幕录制权限已授权，切换器打开期间会持续刷新窗口画面。";
+"settings.thumbnailPermission.missing" = "需要“屏幕录制”权限才能显示窗口画面；未授权或窗口无法捕获时会回退为应用图标。";
+"settings.thumbnailPermission.restartNote" = "授权后如未立即生效，请退出并重新启动 AltSwitch。";
+"settings.text.cardTitle" = "文字与提示";
+"settings.text.showTitles" = "显示窗口标题";
+"settings.text.showAppNames" = "同时显示应用名称";
+"settings.text.showHints" = "在底部显示操作提示";
+"settings.panel.cardTitle" = "面板样式";
+"settings.panel.opacity" = "背景不透明度";
+"settings.panel.cornerRadius" = "圆角";
+"settings.panel.animation" = "打开动画时长";
+"settings.panel.animationValue" = "%@ 秒";
+"theme.system" = "跟随系统";
+"theme.light" = "浅色";
+"theme.dark" = "深色";
+"layout.grid" = "网格";
+"layout.list" = "列表";
+"content.appIcon" = "应用图标";
+"content.windowThumbnail" = "实时窗口缩略图";
+"position.center" = "屏幕中央";
+"position.top" = "屏幕上方";
+"position.bottom" = "屏幕下方";
+
+/* Gestures */
+"settings.gestures.listTitle" = "手势列表";
+"settings.gestures.count.one" = "%@ 项";
+"settings.gestures.count.other" = "%@ 项";
+"settings.gestures.add" = "添加手势";
+"settings.gestures.empty" = "还没有手势。点击“添加手势”创建一个，例如：三指上滑 → 打开调度中心。";
+"settings.gestures.note" = "手势只在手指实际接触触控板时识别；位移和速度同时达到阈值才会触发。左右“跟手切换”在抬手时打开高亮窗口；同一手指数下它会占用左右方向并优先于左右触发动作，重复手势仅第一条生效。";
+"settings.gestures.engine.title" = "手势引擎";
+"settings.gestures.engine.running.one" = "运行中 · 已连接 %@ 个触控板设备";
+"settings.gestures.engine.running.other" = "运行中 · 已连接 %@ 个触控板设备";
+"settings.gestures.engine.notRunningWithError" = "未运行：%@";
+"settings.gestures.engine.status" = "当前接触手指：%@ · 最近识别：%@";
+"settings.gestures.engine.note" = "在触控板上实际接触并滑动，可在这里看到手指数量与最近识别结果。默认使用三指：下滑最小化、上滑调度中心、左右滑动跟手切换窗口。";
+"settings.gestures.systemConflict.title" = "可能被系统手势抢占";
+"settings.gestures.systemConflict.note" = "本程序只能监听原始触摸，无法阻止系统响应已开启的手势。请到“系统设置 > 触控板 > 更多手势”关闭冲突的“调度中心 / App Exposé”手势，或改用其他手指数。";
+"settings.gestures.systemConflict.openTrackpad" = "打开触控板设置";
+"gesture.lastMatch.none" = "尚未识别到手势";
+"gesture.lastMatch.action" = "%@ 指%@ → %@";
+"gesture.lastMatch.swipe" = "%@ 指左右滑动 → 跟手切换窗口";
+"systemGesture.threeFingerVertical" = "系统“三指上下滑”手势处于开启状态";
+"systemGesture.fourFingerVertical" = "系统“四指上下滑”手势处于开启状态";
+"systemGesture.missionControl" = "调度中心";
+"systemGesture.appExpose" = "App Exposé";
+"systemGesture.verticalEnabled" = "系统“%@”触控板手势处于开启状态";
+
+/* Gesture model display names */
+"direction.up" = "上滑";
+"direction.down" = "下滑";
+"direction.left" = "左滑";
+"direction.right" = "右滑";
+"action.minimizeWindow" = "最小化当前窗口";
+"action.missionControl" = "打开调度中心";
+"action.appExpose" = "App Exposé";
+"action.showDesktop" = "显示桌面";
+"action.openSwitcher" = "打开窗口切换器";
+"action.nextWindow" = "切换到下一个窗口";
+"action.previousWindow" = "切换到上一个窗口";
+"gestureMode.action" = "触发动作";
+"gestureMode.swipeSwitcher" = "跟手切换窗口";
+"gesture.display.swipe" = "%@ 指左右滑动";
+"gesture.display.directional" = "%@ 指%@";
+
+/* Gesture editor */
+"settings.gesture.conflict" = "手势冲突，仅部分生效";
+"settings.gesture.delete" = "删除手势";
+"settings.gesture.mode" = "手势类型";
+"settings.gesture.fingers" = "手指数";
+"settings.gesture.fingers.value" = "%@ 指";
+"settings.gesture.direction" = "方向";
+"settings.gesture.action" = "执行动作";
+"settings.gesture.triggerDistance" = "触发距离 %@";
+"settings.gesture.triggerDistance.help" = "累计位移达到触控板高度的该比例时触发";
+"settings.gesture.minVelocity" = "最低速度 %@";
+"settings.gesture.minVelocity.help" = "归一化位移/秒；设为 0 可关闭速度限制";
+"settings.gesture.cooldown" = "冷却 %@ 秒";
+"settings.gesture.cooldown.help" = "触发后需抬手并等待该时长才能再次触发";
+"settings.gesture.swipe.note" = "左右滑动打开切换器，高亮项随手指左右移动；所有手指抬起时打开当前高亮的窗口，按 Esc 取消。";
+"settings.gesture.activationDistance" = "激活距离 %@";
+"settings.gesture.activationDistance.help" = "横向滑动超过触控板宽度的该比例后打开切换器";
+"settings.gesture.stepDistance" = "每格距离 %@";
+"settings.gesture.stepDistance.help" = "激活后手指再横向移动该比例的距离，选择移动一格";
+"settings.gesture.minVelocityZero" = "最低速度 %@（0 为关闭）";
+"settings.gesture.cooldownSwipe.help" = "松手打开窗口后，等待该时长才能再次触发";
+
+/* Permissions */
+"settings.permissions.accessibility.title" = "辅助功能权限";
+"settings.permissions.accessibility.note" = "用于读取窗口列表、切换到指定窗口、最小化当前窗口以及发送系统快捷键。首次授权后如果状态没有更新，请退出并重新打开 AltSwitch。";
+"settings.permissions.screenRecording.title" = "屏幕录制权限";
+"settings.permissions.screenRecording.note" = "仅“实时窗口缩略图”显示模式需要此权限；应用图标模式、窗口切换和手势功能都不需要屏幕录制。授权后如未生效，请退出并重新启动 AltSwitch。";
+"settings.permissions.engine.title" = "触控板手势引擎";
+"settings.permissions.engine.running.one" = "私有触摸监听运行中（%@ 个设备）";
+"settings.permissions.engine.running.other" = "私有触摸监听运行中（%@ 个设备）";
+"settings.permissions.engine.note" = "手势识别不依赖屏幕录制权限。如果重启后仍收不到触摸帧，可在“系统设置 > 隐私与安全性 > 输入监控”中检查 AltSwitch 是否被允许。";
+"hud.accessibilityGranted" = "辅助功能权限已生效";
+"hud.screenRecordingGranted" = "屏幕录制权限已生效";
+"multitouch.startFailed" = "触控板监听启动失败";
+
+/* About */
+"settings.about.title" = "关于 AltSwitch";
+"settings.about.version" = "版本";
+"settings.about.showConfig" = "在 Finder 中显示配置文件";
+"settings.about.reloadConfig" = "重新加载配置";
+"settings.about.note" = "窗口切换器（应用图标 / 实时窗口缩略图）+ 可自定义的触控板手势。跨 Space 专项优化、多套配置、登录时启动等会在后续阶段补充。";
+
+/* Menu bar & main menu */
+"statusbar.tooltip" = "AltSwitch — 窗口切换与触控板手势";
+"menu.switchWindow" = "切换窗口";
+"menu.switchWindowWithHotkey" = "切换窗口（%@）";
+"menu.settings" = "设置…";
+"menu.restartGestureEngine" = "重启手势引擎";
+"menu.hotkey" = "快捷键";
+"menu.hotkeyWithValue" = "全局快捷键：%@（%@）";
+"status.active" = "已生效";
+"status.inactive" = "未生效";
+"menu.accessibility" = "辅助功能权限";
+"menu.accessibilityGranted" = "辅助功能权限：已授权";
+"menu.accessibilityDenied" = "辅助功能权限：未授权（点击设置）";
+"menu.gestureEngine" = "手势引擎";
+"menu.gestureEngineRunning.one" = "手势引擎：运行中（%@ 个触控板）";
+"menu.gestureEngineRunning.other" = "手势引擎：运行中（%@ 个触控板）";
+"menu.gestureEngineStopped" = "手势引擎：未运行";
+"menu.quit" = "退出 AltSwitch";
+"mainMenu.about" = "关于 AltSwitch";
+"mainMenu.hide" = "隐藏 AltSwitch";
+"mainMenu.edit" = "编辑";
+"mainMenu.edit.undo" = "撤销";
+"mainMenu.edit.redo" = "重做";
+"mainMenu.edit.cut" = "剪切";
+"mainMenu.edit.copy" = "拷贝";
+"mainMenu.edit.paste" = "粘贴";
+"mainMenu.edit.selectAll" = "全选";
+"mainMenu.window" = "窗口";
+"mainMenu.window.close" = "关闭窗口";
+"mainMenu.window.minimize" = "最小化";
+
+/* Switcher & HUD */
+"switcher.hint.keys" = "Tab / ↑↓ 切换 · ↵ 或点击确认 · Esc 取消";
+"switcher.hint.swipe" = "左右滑动选择 · 松手打开所选窗口 · Esc 取消";
+"hud.needAccessibility.minimize" = "需要辅助功能权限才能最小化窗口";
+"hud.needAccessibility.switch" = "需要辅助功能权限才能切换窗口";
+"hud.noWindows" = "没有可切换的窗口";
+"hud.thumbnailPermissionFallback" = "窗口缩略图需要屏幕录制权限，已回退为应用图标";
+"hud.cannotSwitch" = "无法切换到该窗口";
+
+/* Windows */
+"window.appFallback" = "应用";
+"window.untitled" = "未命名窗口";
+"window.minimize.needAccessibility" = "需要辅助功能权限，请在 AltSwitch 设置中授权";
+"window.minimize.noFrontmost" = "没有可最小化的前台窗口";
+"window.minimize.notFound" = "没有找到可最小化的窗口";
+"window.minimize.success" = "已最小化当前窗口";
+"window.minimize.cannot" = "当前窗口无法最小化（可能处于全屏）";

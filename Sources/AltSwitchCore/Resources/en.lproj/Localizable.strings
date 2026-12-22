@@ -1,0 +1,233 @@
+/* AltSwitch — English localization */
+
+/* Common */
+"common.authorized" = "Authorized";
+"common.cancel" = "Cancel";
+"common.notAuthorized" = "Not Authorized";
+"common.notRunning" = "Not Running";
+"common.openSystemSettings" = "Open System Settings";
+"common.recheck" = "Check Again";
+"common.requestPermission" = "Request Permission";
+"common.restartEngine" = "Restart Engine";
+"common.restoreDefault" = "Restore Default";
+"common.restoreDefaultGestures" = "Restore Default Gestures";
+"common.showInFinder" = "Show in Finder";
+
+/* Tabs */
+"tab.general" = "General";
+"tab.appearance" = "Appearance";
+"tab.gestures" = "Gestures";
+"tab.permissions" = "Permissions & About";
+
+/* Settings window */
+"settings.window.title" = "AltSwitch Settings";
+"settings.header.subtitle" = "Window switcher with customizable trackpad gestures";
+
+/* Language */
+"language.system" = "Follow System";
+"settings.language.title" = "Interface Language";
+"settings.language.label" = "Language";
+"settings.language.note" = "Changes apply immediately to the settings window; the menu bar, main menu, and switcher pick up the new language the next time they open.";
+
+/* Dialogs */
+"dialog.resetAll.title" = "Restore Default Settings?";
+"dialog.resetAll.message" = "Shortcut, all gestures, switching behavior, and appearance will be reset to their initial values. This cannot be undone.";
+"dialog.resetGestures.title" = "Restore Default Gestures?";
+"dialog.resetGestures.message" = "This restores “Three-finger swipe down to minimize”, “Three-finger swipe up to open Mission Control”, and “Three-finger swipe left/right to switch live”. Custom gestures will be removed.";
+
+/* Hotkey */
+"settings.hotkey.cardTitle" = "Window Switcher Shortcut";
+"settings.hotkey.globalShortcut" = "Global shortcut";
+"settings.hotkey.record" = "Record Shortcut";
+"settings.hotkey.cancelRecording" = "Cancel Recording";
+"settings.hotkey.recordingPrompt" = "Press the new shortcut (must include at least one of ⌘, ⌥, or ⌃). Press Esc to cancel.";
+"settings.hotkey.recordingInvalid" = "Press at least one of ⌘, ⌥, or ⌃ together (Shift alone is not enough).";
+"settings.hotkey.recordingPaused" = "Recording… Global shortcut is temporarily disabled.";
+"settings.hotkey.active" = "Shortcut is active.";
+"settings.hotkey.inactive" = "Shortcut is not active yet.";
+"hud.hotkeyRegisterFailed" = "Could not register shortcut %@. It may already be in use by another app.";
+
+/* Behavior */
+"settings.behavior.cardTitle" = "Switching Behavior";
+"settings.behavior.includeMinimized" = "Include minimized windows";
+"settings.behavior.wrap" = "Wrap selection at the end of the list";
+"settings.behavior.confirmOnRelease" = "Confirm selection when the modifier is released";
+"settings.behavior.confirmOnRelease.note" = "When off, the switcher opened by shortcut stays open after you release the modifier; finish with ↵, a click, or Esc.";
+
+/* Config file */
+"settings.config.cardTitle" = "Configuration File";
+"settings.config.restoreAll" = "Restore Default Settings…";
+"settings.config.note" = "The configuration is stored as editable JSON. After editing, restart AltSwitch or reload it under “Permissions & About”.";
+"config.loadWarning" = "The configuration file could not be read. The original file was backed up as %@, and default settings have been restored.";
+
+/* Appearance */
+"settings.appearance.cardTitle" = "Layout & Theme";
+"settings.appearance.theme" = "Theme";
+"settings.appearance.layout" = "Layout";
+"settings.appearance.content" = "Content";
+"settings.appearance.position" = "Position";
+"settings.appearance.columns" = "Columns per row";
+"settings.appearance.columns.value" = "%@ columns";
+"settings.appearance.rows" = "Max visible rows";
+"settings.appearance.rows.value.one" = "%@ row";
+"settings.appearance.rows.value.other" = "%@ rows";
+"settings.appearance.listWidth" = "List width";
+"settings.appearance.thumbnailWidth" = "Thumbnail width";
+"settings.appearance.iconSize" = "Window icon size";
+"settings.appearance.note" = "Appearance changes take effect the next time the switcher opens; live window thumbnails keep refreshing while it is open.";
+"settings.thumbnailPermission.cardTitle" = "Live Window Thumbnail Permission";
+"settings.thumbnailPermission.granted" = "Screen Recording is authorized. Window previews refresh continuously while the switcher is open.";
+"settings.thumbnailPermission.missing" = "Screen Recording permission is required to show window previews. Without it, or when a window cannot be captured, app icons are shown instead.";
+"settings.thumbnailPermission.restartNote" = "If granting does not take effect immediately, quit and relaunch AltSwitch.";
+"settings.text.cardTitle" = "Titles & Hints";
+"settings.text.showTitles" = "Show window titles";
+"settings.text.showAppNames" = "Also show app names";
+"settings.text.showHints" = "Show control hints at the bottom";
+"settings.panel.cardTitle" = "Panel Style";
+"settings.panel.opacity" = "Background opacity";
+"settings.panel.cornerRadius" = "Corner radius";
+"settings.panel.animation" = "Open animation duration";
+"settings.panel.animationValue" = "%@ s";
+"theme.system" = "Follow System";
+"theme.light" = "Light";
+"theme.dark" = "Dark";
+"layout.grid" = "Grid";
+"layout.list" = "List";
+"content.appIcon" = "App Icons";
+"content.windowThumbnail" = "Live Window Thumbnails";
+"position.center" = "Center of Screen";
+"position.top" = "Top of Screen";
+"position.bottom" = "Bottom of Screen";
+
+/* Gestures */
+"settings.gestures.listTitle" = "Gesture List";
+"settings.gestures.count.one" = "%@ item";
+"settings.gestures.count.other" = "%@ items";
+"settings.gestures.add" = "Add Gesture";
+"settings.gestures.empty" = "No gestures yet. Click “Add Gesture” to create one—for example, Three-finger swipe up → Open Mission Control.";
+"settings.gestures.note" = "Gestures are recognized only while fingers actually touch the trackpad; a gesture fires only when both distance and speed pass their thresholds. “Swipe to Switch” opens the window when all fingers lift; for the same finger count it claims left/right and takes precedence over left/right action triggers. For duplicate gestures, only the first one takes effect.";
+"settings.gestures.engine.title" = "Gesture Engine";
+"settings.gestures.engine.running.one" = "Running · Connected to %@ trackpad device";
+"settings.gestures.engine.running.other" = "Running · Connected to %@ trackpad devices";
+"settings.gestures.engine.notRunningWithError" = "Not running: %@";
+"settings.gestures.engine.status" = "Active fingers: %@ · Last recognized: %@";
+"settings.gestures.engine.note" = "Touch and swipe on the trackpad to see the finger count and the latest recognized gesture here. Defaults use three fingers: swipe down to minimize, swipe up for Mission Control, swipe left/right to switch live.";
+"settings.gestures.systemConflict.title" = "May be claimed by system gestures";
+"settings.gestures.systemConflict.note" = "AltSwitch can only observe raw touches and cannot stop macOS from responding to enabled system gestures. Go to “System Settings > Trackpad > More Gestures” and turn off the conflicting “Mission Control / App Exposé” gestures, or use a different finger count.";
+"settings.gestures.systemConflict.openTrackpad" = "Open Trackpad Settings";
+"gesture.lastMatch.none" = "No gesture recognized yet";
+"gesture.lastMatch.action" = "%@-finger %@ → %@";
+"gesture.lastMatch.swipe" = "%@-finger Swipe Left/Right → Live Switch";
+"systemGesture.threeFingerVertical" = "System “Swipe Up/Down with Three Fingers” gesture is enabled";
+"systemGesture.fourFingerVertical" = "System “Swipe Up/Down with Four Fingers” gesture is enabled";
+"systemGesture.missionControl" = "Mission Control";
+"systemGesture.appExpose" = "App Exposé";
+"systemGesture.verticalEnabled" = "System “%@” trackpad gesture is enabled";
+
+/* Gesture model display names */
+"direction.up" = "Swipe Up";
+"direction.down" = "Swipe Down";
+"direction.left" = "Swipe Left";
+"direction.right" = "Swipe Right";
+"action.minimizeWindow" = "Minimize Current Window";
+"action.missionControl" = "Open Mission Control";
+"action.appExpose" = "App Exposé";
+"action.showDesktop" = "Show Desktop";
+"action.openSwitcher" = "Open Window Switcher";
+"action.nextWindow" = "Switch to Next Window";
+"action.previousWindow" = "Switch to Previous Window";
+"gestureMode.action" = "Trigger Action";
+"gestureMode.swipeSwitcher" = "Swipe to Switch";
+"gesture.display.swipe" = "%@-finger Swipe Left/Right";
+"gesture.display.directional" = "%@-finger %@";
+
+/* Gesture editor */
+"settings.gesture.conflict" = "Gesture conflict; only some will take effect";
+"settings.gesture.delete" = "Delete gesture";
+"settings.gesture.mode" = "Gesture Type";
+"settings.gesture.fingers" = "Fingers";
+"settings.gesture.fingers.value" = "%@ fingers";
+"settings.gesture.direction" = "Direction";
+"settings.gesture.action" = "Action";
+"settings.gesture.triggerDistance" = "Trigger distance %@";
+"settings.gesture.triggerDistance.help" = "Fires after accumulated travel reaches this percentage of the trackpad size";
+"settings.gesture.minVelocity" = "Minimum speed %@";
+"settings.gesture.minVelocity.help" = "Normalized travel per second; set to 0 to disable the speed check";
+"settings.gesture.cooldown" = "Cooldown %@ s";
+"settings.gesture.cooldown.help" = "After firing, lift your fingers and wait this long before it can fire again";
+"settings.gesture.swipe.note" = "Swipe left or right to open the switcher; the highlight follows your fingers. When all fingers lift, the highlighted window opens; press Esc to cancel.";
+"settings.gesture.activationDistance" = "Activation distance %@";
+"settings.gesture.activationDistance.help" = "Opens the switcher after horizontal travel exceeds this percentage of the trackpad width";
+"settings.gesture.stepDistance" = "Step distance %@";
+"settings.gesture.stepDistance.help" = "After activation, move another horizontal distance of this percentage to move the selection one step";
+"settings.gesture.minVelocityZero" = "Minimum speed %@ (0 = off)";
+"settings.gesture.cooldownSwipe.help" = "After releasing to open a window, wait this long before it can trigger again";
+
+/* Permissions */
+"settings.permissions.accessibility.title" = "Accessibility Permission";
+"settings.permissions.accessibility.note" = "Used to read the window list, focus a specific window, minimize the current window, and send system shortcuts. If the status does not update after the first grant, quit and reopen AltSwitch.";
+"settings.permissions.screenRecording.title" = "Screen Recording Permission";
+"settings.permissions.screenRecording.note" = "Only required for the “Live Window Thumbnails” display mode; app icons, window switching, and gestures do not need Screen Recording. If granting does not take effect, quit and relaunch AltSwitch.";
+"settings.permissions.engine.title" = "Trackpad Gesture Engine";
+"settings.permissions.engine.running.one" = "Private touch monitor is running (%@ device)";
+"settings.permissions.engine.running.other" = "Private touch monitor is running (%@ devices)";
+"settings.permissions.engine.note" = "Gesture recognition does not require Screen Recording. If no touch frames arrive after restarting, check whether AltSwitch is allowed under “System Settings > Privacy & Security > Input Monitoring”.";
+"hud.accessibilityGranted" = "Accessibility permission is now active";
+"hud.screenRecordingGranted" = "Screen Recording permission is now active";
+"multitouch.startFailed" = "Failed to start trackpad monitoring";
+
+/* About */
+"settings.about.title" = "About AltSwitch";
+"settings.about.version" = "Version";
+"settings.about.showConfig" = "Show Configuration File in Finder";
+"settings.about.reloadConfig" = "Reload Configuration";
+"settings.about.note" = "Window switcher (app icons / live window thumbnails) with customizable trackpad gestures. Per-Space improvements, multiple profiles, and launch at login are planned for later.";
+
+/* Menu bar & main menu */
+"statusbar.tooltip" = "AltSwitch — Window switcher and trackpad gestures";
+"menu.switchWindow" = "Switch Windows";
+"menu.switchWindowWithHotkey" = "Switch Windows (%@)";
+"menu.settings" = "Settings…";
+"menu.restartGestureEngine" = "Restart Gesture Engine";
+"menu.hotkey" = "Shortcut";
+"menu.hotkeyWithValue" = "Global Shortcut: %@ (%@)";
+"status.active" = "Active";
+"status.inactive" = "Inactive";
+"menu.accessibility" = "Accessibility";
+"menu.accessibilityGranted" = "Accessibility: Authorized";
+"menu.accessibilityDenied" = "Accessibility: Not Authorized (click to set up)";
+"menu.gestureEngine" = "Gesture Engine";
+"menu.gestureEngineRunning.one" = "Gesture Engine: Running (%@ trackpad)";
+"menu.gestureEngineRunning.other" = "Gesture Engine: Running (%@ trackpads)";
+"menu.gestureEngineStopped" = "Gesture Engine: Not Running";
+"menu.quit" = "Quit AltSwitch";
+"mainMenu.about" = "About AltSwitch";
+"mainMenu.hide" = "Hide AltSwitch";
+"mainMenu.edit" = "Edit";
+"mainMenu.edit.undo" = "Undo";
+"mainMenu.edit.redo" = "Redo";
+"mainMenu.edit.cut" = "Cut";
+"mainMenu.edit.copy" = "Copy";
+"mainMenu.edit.paste" = "Paste";
+"mainMenu.edit.selectAll" = "Select All";
+"mainMenu.window" = "Window";
+"mainMenu.window.close" = "Close Window";
+"mainMenu.window.minimize" = "Minimize";
+
+/* Switcher & HUD */
+"switcher.hint.keys" = "Tab / ↑↓ to move · ↵ or click to open · Esc to cancel";
+"switcher.hint.swipe" = "Swipe to choose · Release to open the highlighted window · Esc to cancel";
+"hud.needAccessibility.minimize" = "Accessibility permission is required to minimize windows";
+"hud.needAccessibility.switch" = "Accessibility permission is required to switch windows";
+"hud.noWindows" = "No windows to switch to";
+"hud.thumbnailPermissionFallback" = "Screen Recording permission is required for window thumbnails. Showing app icons instead.";
+"hud.cannotSwitch" = "Could not switch to that window";
+
+/* Windows */
+"window.appFallback" = "App";
+"window.untitled" = "Untitled Window";
+"window.minimize.needAccessibility" = "Accessibility permission is required. Please grant it in AltSwitch Settings.";
+"window.minimize.noFrontmost" = "No frontmost window to minimize";
+"window.minimize.notFound" = "No window found that can be minimized";
+"window.minimize.success" = "Minimized the current window";
+"window.minimize.cannot" = "The current window cannot be minimized (it may be full screen)";

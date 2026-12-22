@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "AltSwitch",
+    defaultLocalization: "en",
     platforms: [
         .macOS(.v14),
     ],
@@ -20,7 +21,10 @@ let package = Package(
         ),
         .target(
             name: "AltSwitchCore",
-            dependencies: ["CMultitouch"]
+            dependencies: ["CMultitouch"],
+            resources: [
+                .process("Resources"),
+            ]
         ),
         .executableTarget(
             name: "AltSwitch",

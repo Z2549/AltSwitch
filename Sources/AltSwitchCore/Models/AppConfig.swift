@@ -11,9 +11,9 @@ public enum ThemeOption: String, Codable, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .system: return "跟随系统"
-        case .light: return "浅色"
-        case .dark: return "深色"
+        case .system: return L10n.t("theme.system")
+        case .light: return L10n.t("theme.light")
+        case .dark: return L10n.t("theme.dark")
         }
     }
 }
@@ -26,8 +26,8 @@ public enum SwitcherLayout: String, Codable, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .grid: return "网格"
-        case .list: return "列表"
+        case .grid: return L10n.t("layout.grid")
+        case .list: return L10n.t("layout.list")
         }
     }
 }
@@ -41,9 +41,9 @@ public enum PanelPosition: String, Codable, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .center: return "屏幕中央"
-        case .top: return "屏幕上方"
-        case .bottom: return "屏幕下方"
+        case .center: return L10n.t("position.center")
+        case .top: return L10n.t("position.top")
+        case .bottom: return L10n.t("position.bottom")
         }
     }
 }
@@ -56,8 +56,8 @@ public enum SwitcherContentMode: String, Codable, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .appIcon: return "应用图标"
-        case .windowThumbnail: return "实时窗口缩略图"
+        case .appIcon: return L10n.t("content.appIcon")
+        case .windowThumbnail: return L10n.t("content.windowThumbnail")
         }
     }
 }
@@ -235,10 +235,10 @@ public enum SwipeDirection: String, Codable, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .up: return "上滑"
-        case .down: return "下滑"
-        case .left: return "左滑"
-        case .right: return "右滑"
+        case .up: return L10n.t("direction.up")
+        case .down: return L10n.t("direction.down")
+        case .left: return L10n.t("direction.left")
+        case .right: return L10n.t("direction.right")
         }
     }
 
@@ -269,13 +269,13 @@ public enum GestureAction: String, Codable, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .minimizeWindow: return "最小化当前窗口"
-        case .missionControl: return "打开调度中心"
-        case .appExpose: return "App Exposé"
-        case .showDesktop: return "显示桌面"
-        case .openSwitcher: return "打开窗口切换器"
-        case .nextWindow: return "切换到下一个窗口"
-        case .previousWindow: return "切换到上一个窗口"
+        case .minimizeWindow: return L10n.t("action.minimizeWindow")
+        case .missionControl: return L10n.t("action.missionControl")
+        case .appExpose: return L10n.t("action.appExpose")
+        case .showDesktop: return L10n.t("action.showDesktop")
+        case .openSwitcher: return L10n.t("action.openSwitcher")
+        case .nextWindow: return L10n.t("action.nextWindow")
+        case .previousWindow: return L10n.t("action.previousWindow")
         }
     }
 
@@ -300,8 +300,8 @@ public enum GestureMode: String, Codable, CaseIterable, Identifiable {
 
     public var displayName: String {
         switch self {
-        case .action: return "触发动作"
-        case .swipeSwitcher: return "跟手切换窗口"
+        case .action: return L10n.t("gestureMode.action")
+        case .swipeSwitcher: return L10n.t("gestureMode.swipeSwitcher")
         }
     }
 }
@@ -409,9 +409,9 @@ public struct GestureBinding: Codable, Equatable, Identifiable {
 
     public var gestureDisplayName: String {
         if mode == .swipeSwitcher {
-            return "\(fingerCount) 指左右滑动"
+            return L10n.t("gesture.display.swipe", String(fingerCount))
         }
-        return "\(fingerCount) 指\(direction.displayName)"
+        return L10n.t("gesture.display.directional", String(fingerCount), direction.displayName)
     }
 }
 
@@ -421,6 +421,7 @@ public struct AppConfig: Codable, Equatable {
     public static let currentSchemaVersion = 2
 
     public var schemaVersion: Int
+    public var language: AppLanguage
     public var switcher: SwitcherConfig
     public var appearance: AppearanceConfig
     public var hotkey: HotkeyConfig
@@ -428,12 +429,14 @@ public struct AppConfig: Codable, Equatable {
 
     public init(
         schemaVersion: Int = AppConfig.currentSchemaVersion,
+        language: AppLanguage = .system,
         switcher: SwitcherConfig = SwitcherConfig(),
         appearance: AppearanceConfig = AppearanceConfig(),
         hotkey: HotkeyConfig = HotkeyConfig(),
         gestures: [GestureBinding] = GestureBinding.defaults
     ) {
         self.schemaVersion = schemaVersion
+        self.language = language
         self.switcher = switcher
         self.appearance = appearance
         self.hotkey = hotkey
@@ -445,6 +448,7 @@ public struct AppConfig: Codable, Equatable {
         let d = AppConfig()
         // Configs created before schemaVersion existed are treated as version 1 so they get migrations.
         schemaVersion = (try? c.decodeIfPresent(Int.self, forKey: .schemaVersion)) ?? 1
+        language = (try? c.decodeIfPresent(AppLanguage.self, forKey: .language)) ?? d.language
         switcher = (try? c.decodeIfPresent(SwitcherConfig.self, forKey: .switcher)) ?? d.switcher
         appearance = (try? c.decodeIfPresent(AppearanceConfig.self, forKey: .appearance)) ?? d.appearance
         hotkey = (try? c.decodeIfPresent(HotkeyConfig.self, forKey: .hotkey)) ?? d.hotkey

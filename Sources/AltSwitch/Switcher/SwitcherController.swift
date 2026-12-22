@@ -108,12 +108,12 @@ final class SwitcherController {
     private func open(waitForModifierRelease: Bool, swipeSession: Bool = false) {
         guard !isOpen else { return }
         guard PermissionsManager.isAccessibilityTrusted else {
-            FeedbackHUD.shared.show("需要辅助功能权限才能切换窗口", symbolName: "exclamationmark.triangle.fill", duration: 2.2)
+            FeedbackHUD.shared.show(L10n.t("hud.needAccessibility.switch"), symbolName: "exclamationmark.triangle.fill", duration: 2.2)
             return
         }
         let context = windowManager.buildSwitchingContext()
         guard !context.windows.isEmpty else {
-            FeedbackHUD.shared.show("没有可切换的窗口", symbolName: "exclamationmark.triangle.fill")
+            FeedbackHUD.shared.show(L10n.t("hud.noWindows"), symbolName: "exclamationmark.triangle.fill")
             return
         }
 
@@ -124,8 +124,8 @@ final class SwitcherController {
         let appearance = configStore.config.appearance
         let systemIsDark = NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
         let hintText = swipeSession
-            ? "左右滑动选择 · 松手打开所选窗口 · Esc 取消"
-            : "Tab / ↑↓ 切换 · ↵ 或点击确认 · Esc 取消"
+            ? L10n.t("switcher.hint.swipe")
+            : L10n.t("switcher.hint.keys")
         viewModel.update(
             windows: windows,
             selectedIndex: selectedIndex,
@@ -172,7 +172,7 @@ final class SwitcherController {
         guard WindowThumbnailProvider.hasScreenRecordingPermission else {
             if !didWarnScreenRecording {
                 didWarnScreenRecording = true
-                FeedbackHUD.shared.show("窗口缩略图需要屏幕录制权限，已回退为应用图标", symbolName: "record.circle", duration: 2.8)
+                FeedbackHUD.shared.show(L10n.t("hud.thumbnailPermissionFallback"), symbolName: "record.circle", duration: 2.8)
                 AppLog.thumbnails.info("screen recording permission missing; using app icons")
             }
             return
@@ -225,7 +225,7 @@ final class SwitcherController {
         let focused = windowManager.focus(target)
         AppLog.switcher.info("committed window id=\(target.id, privacy: .public) app=\(target.appName, privacy: .public) focused=\(focused, privacy: .public)")
         if !focused {
-            FeedbackHUD.shared.show("无法切换到该窗口", symbolName: "exclamationmark.triangle.fill")
+            FeedbackHUD.shared.show(L10n.t("hud.cannotSwitch"), symbolName: "exclamationmark.triangle.fill")
         }
     }
 

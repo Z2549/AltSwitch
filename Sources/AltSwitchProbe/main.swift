@@ -4,6 +4,8 @@ import Foundation
 // Headless diagnostic tool for validating raw trackpad input and the swipe recognizer.
 // Usage: altswitch-probe [--seconds N] [--verbose]
 
+L10n.language = .english
+
 struct ProbeOptions {
     var duration: Double = 20
     var verbose = false
@@ -23,9 +25,9 @@ func parseOptions() -> ProbeOptions {
         case "--verbose", "-v":
             options.verbose = true
         case "--help", "-h":
-            print("用法: altswitch-probe [--seconds N] [--verbose]")
-            print("  --seconds N  监听 N 秒后退出；0 表示一直运行（默认 20）")
-            print("  --verbose    每一帧原始触摸都打印")
+            print("Usage: altswitch-probe [--seconds N] [--verbose]")
+            print("  --seconds N  Stop after N seconds; 0 runs until interrupted (default 20)")
+            print("  --verbose    Print every raw touch frame")
             exit(0)
         default:
             break
@@ -41,10 +43,10 @@ func format(_ value: Double) -> String {
 
 let options = parseOptions()
 
-print("== AltSwitch 手势探针 ==")
-print("MultitouchSupport 可用: \(MultitouchMonitor.isAvailable ? "是" : "否")")
+print("== AltSwitch Gesture Probe ==")
+print("MultitouchSupport available: \(MultitouchMonitor.isAvailable ? "yes" : "no")")
 if !MultitouchMonitor.isAvailable {
-    print("错误: \(MultitouchMonitor.lastError)")
+    print("Error: \(MultitouchMonitor.lastError)")
     exit(1)
 }
 
@@ -64,7 +66,7 @@ monitor.onFrame = { incoming in
         let created = GestureRecognizer(bindings: GestureBinding.defaults)
         recognizers[incoming.deviceIndex] = created
         recognizer = created
-        print("[dev \(incoming.deviceIndex)] 开始接收触摸帧")
+        print("[dev \(incoming.deviceIndex)] receiving touch frames")
     }
 
     let match = recognizer.process(touches: incoming.touches, timestamp: incoming.timestamp)
@@ -106,7 +108,7 @@ monitor.onFrame = { incoming in
             line += String(format: " centroid=(%.3f,%.3f)", centroidX, centroidY)
         }
         if let match {
-            line += "  ==> MATCH \(match.fingerCount) 指 \(match.direction.displayName) -> \(match.action.displayName) (位移 \(String(format: "%.3f", match.displacement)))"
+            line += "  ==> MATCH \(match.fingerCount)-finger \(match.direction.displayName) -> \(match.action.displayName) (travel \(String(format: "%.3f", match.displacement)))"
         }
         print(line)
     }
@@ -116,29 +118,29 @@ monitor.onFrame = { incoming in
 let startDate = Date()
 do {
     let devices = try monitor.start()
-    print("已启动触控板设备数: \(devices)")
+    print("Started trackpad devices: \(devices)")
 } catch {
-    print("启动失败: \(error.localizedDescription)")
+    print("Failed to start: \(error.localizedDescription)")
     exit(1)
 }
 
 print("")
-print("请用 3 指在触控板上完成以下动作（手指必须接触表面）：")
-print("  · 三指下滑 -> 预期: 最小化当前窗口")
-print("  · 三指上滑 -> 预期: 打开调度中心")
+print("Use three fingers on the trackpad to perform the following (fingers must touch the surface):")
+print("  · Swipe down -> expected: Minimize Current Window")
+print("  · Swipe up   -> expected: Open Mission Control")
 if options.duration > 0 {
-    print("探针将在 \(Int(options.duration)) 秒后自动退出（也可以按 Ctrl+C 结束）。")
+    print("The probe exits automatically after \(Int(options.duration)) seconds (or press Ctrl+C to quit).")
     DispatchQueue.main.asyncAfter(deadline: .now() + options.duration) {
         monitor.stop()
-        let frameSummary = totalFrames.keys.sorted().map { "dev \($0): \(totalFrames[$0] ?? 0) 帧" }.joined(separator: "，")
-        print("\n== 结束 == 收到 \(frameSummary.isEmpty ? "0 帧" : frameSummary)")
+        let frameSummary = totalFrames.keys.sorted().map { "dev \($0): \(totalFrames[$0] ?? 0) frames" }.joined(separator: ", ")
+        print("\n== Done == received \(frameSummary.isEmpty ? "0 frames" : frameSummary)")
         if totalFrames.values.reduce(0, +) == 0 {
-            print("没有收到任何触摸帧。请确认使用的是内置/外接触控板，并尝试在系统设置中授予输入监控或辅助功能权限。")
+            print("No touch frames received. Make sure you are using a built-in or external trackpad, and try granting Input Monitoring or Accessibility permission in System Settings.")
         }
         exit(0)
     }
 } else {
-    print("探针持续运行中，按 Ctrl+C 退出。")
+    print("Probe running continuously; press Ctrl+C to quit.")
 }
 
 RunLoop.main.run()

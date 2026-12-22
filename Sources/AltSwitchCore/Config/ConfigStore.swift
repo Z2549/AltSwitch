@@ -87,7 +87,7 @@ public final class ConfigStore: ObservableObject {
             let backupURL = url.deletingLastPathComponent()
                 .appendingPathComponent("config.invalid-\(Int(Date().timeIntervalSince1970)).json")
             try? fileManager.moveItem(at: url, to: backupURL)
-            let warning = "配置文件无法读取，原文件已备份为 \(backupURL.lastPathComponent)，当前已恢复默认设置。"
+            let warning = L10n.t("config.loadWarning", backupURL.lastPathComponent)
             return (AppConfig.default, warning, true)
         }
     }

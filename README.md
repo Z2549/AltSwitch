@@ -38,6 +38,13 @@ AltSwitch 是一个常驻菜单栏的原生 macOS 应用，使用 Swift / AppKit
 
 > 手势只在手指实际接触触控板时识别，触摸板上的轻触或悬停不会误触发；锁屏休眠后唤醒会自动重新连接触控板引擎。
 
+### 界面语言（i18n）
+
+- 内置 **简体中文** 与 **English** 两套完整界面文案，标准 `.lproj/Localizable.strings` 本地化资源。
+- 默认**跟随系统**（系统语言为中文时使用简体中文，其他语言回退到英文），也可以在“设置 → 通用 → 界面语言”中手动选择跟随系统 / 简体中文 / English。
+- 切换后设置界面立即生效，菜单栏、主菜单、状态栏提示和切换器提示会随之更新；配置损坏提示、最近识别手势等动态文本也会按当前语言显示。
+- 系统权限提示文案通过 `InfoPlist.strings` 本地化；命令行探针 `altswitch-probe` 使用英文输出。
+
 ### 其他
 
 - 菜单栏常驻，提供切换窗口、设置、重启手势引擎、状态查看与退出。
@@ -106,7 +113,7 @@ swift script/generate_icon.swift
 2. 按 `⌥Tab` 或三指左右滑动打开窗口切换器；在网格 / 列表中选择并确认。
 3. 三指下滑最小化当前前台窗口，三指上滑打开 macOS 调度中心。
 4. 点击菜单栏图标 → **设置…**：
-   - **通用**：录制快捷键、选择切换行为、查看 / 恢复配置文件；
+   - **通用**：切换界面语言（跟随系统 / 简体中文 / English）、录制快捷键、选择切换行为、查看 / 恢复配置文件；
    - **外观**：选择“显示内容 → 实时窗口缩略图”，调整布局、列数、缩略图宽度、主题、不透明度、圆角与动画；
    - **手势**：启停、增删、修改每个手势；支持“触发动作”和“跟手切换窗口”两种类型；
    - **权限与关于**：授权状态、重新检测、请求授权、打开系统设置、重新加载配置。
@@ -117,6 +124,7 @@ swift script/generate_icon.swift
 ```json
 {
   "schemaVersion": 2,
+  "language": "system",
   "switcher": {
     "includeMinimizedWindows": true,
     "wrapSelection": true,
@@ -135,7 +143,7 @@ swift script/generate_icon.swift
 }
 ```
 
-`contentMode` 取值 `appIcon`（应用图标）或 `windowThumbnail`（实时窗口缩略图）。编辑配置后重启 AltSwitch 或在“权限与关于”中点击“重新加载配置”。
+`contentMode` 取值 `appIcon`（应用图标）或 `windowThumbnail`（实时窗口缩略图）；`language` 取值 `system`（跟随系统）、`zh-Hans`（简体中文）或 `en`（English）。编辑配置后重启 AltSwitch 或在“权限与关于”中点击“重新加载配置”。
 
 ## 已知限制与后续计划
 
@@ -147,10 +155,10 @@ swift script/generate_icon.swift
 ## 开发与测试
 
 - `Sources/CMultitouch`：C 语言 shim，通过 `dlopen` / `dlsym` 加载 `MultitouchSupport.framework`。
-- `Sources/AltSwitchCore`：与界面无关的核心模块——配置模型与迁移、一次性手势状态机、跟手切换手势识别器、MRU 跟踪、多设备触控帧分发。
+- `Sources/AltSwitchCore`：与界面无关的核心模块——配置模型与迁移、一次性手势状态机、跟手切换手势识别器、MRU 跟踪、多设备触控帧分发，以及中英文本地化资源（`Resources/en.lproj`、`Resources/zh-Hans.lproj`）与 `L10n` 辅助工具。
 - `Sources/AltSwitch`：AppKit / SwiftUI 应用层——切换器面板与控制器、手势服务、动作执行、快捷键、权限、实时缩略图采集、设置界面与菜单栏。
 - `Sources/AltSwitchProbe`：命令行触摸帧探针。
-- `Tests/AltSwitchCoreTests`：基于 Swift Testing 的 32 项测试，覆盖手势识别、跟手步骤与冷却、配置迁移与校验、冲突检测、MRU 与持久化等。
+- `Tests/AltSwitchCoreTests`：基于 Swift Testing 的 37 项测试，覆盖手势识别、跟手步骤与冷却、配置迁移与校验、冲突检测、MRU 与持久化、中英文文案完整性与语言解析等。
 
 `--self-test` 诊断模式会把窗口枚举、切换器弹出尺寸、缩略图捕获数量等写入 `~/Library/Application Support/AltSwitch/self-test.log`，便于排查权限或环境问题。
 
