@@ -4,8 +4,22 @@ public enum AppLanguage: String, Codable, CaseIterable, Identifiable {
     case system
     case simplifiedChinese = "zh-Hans"
     case english = "en"
+    case traditionalChinese = "zh-Hant"
+    case japanese = "ja"
+    case korean = "ko"
+    case german = "de"
+    case french = "fr"
+    case spanish = "es"
 
     public var id: String { rawValue }
+
+    /// Localization code for explicit languages; nil for `.system`.
+    public var languageCode: String? {
+        self == .system ? nil : rawValue
+    }
+
+    /// All localization codes that have `.lproj` resources (excluding `.system`).
+    public static let supportedCodes = ["en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es"]
 
     public var displayName: String {
         switch self {
@@ -15,6 +29,18 @@ public enum AppLanguage: String, Codable, CaseIterable, Identifiable {
             return "简体中文"
         case .english:
             return "English"
+        case .traditionalChinese:
+            return "繁體中文"
+        case .japanese:
+            return "日本語"
+        case .korean:
+            return "한국어"
+        case .german:
+            return "Deutsch"
+        case .french:
+            return "Français"
+        case .spanish:
+            return "Español"
         }
     }
 }
@@ -26,14 +52,36 @@ public enum L10n {
     public static var language: AppLanguage = .system
 
     public static func resolvedLanguageCode() -> String {
-        switch language {
-        case .simplifiedChinese:
+        if let explicit = language.languageCode {
+            return explicit
+        }
+        return resolvedLanguageCode(forPreferred: Locale.preferredLanguages.first ?? "en")
+    }
+
+    /// Maps a system preferred-language tag (e.g. "zh-Hant-TW", "ja-JP", "de-AT") to a supported
+    /// localization code. Unsupported languages fall back to English.
+    public static func resolvedLanguageCode(forPreferred preferred: String) -> String {
+        let normalized = preferred.lowercased().replacingOccurrences(of: "_", with: "-")
+        let parts = normalized.split(separator: "-").map(String.init)
+        let primary = parts.first ?? normalized
+        switch primary {
+        case "zh":
+            if parts.contains("hant") || parts.contains("tw") || parts.contains("hk") || parts.contains("mo") {
+                return "zh-Hant"
+            }
             return "zh-Hans"
-        case .english:
+        case "ja":
+            return "ja"
+        case "ko":
+            return "ko"
+        case "de":
+            return "de"
+        case "fr":
+            return "fr"
+        case "es":
+            return "es"
+        default:
             return "en"
-        case .system:
-            let preferred = Locale.preferredLanguages.first ?? "en"
-            return preferred.lowercased().hasPrefix("zh") ? "zh-Hans" : "en"
         }
     }
 
@@ -42,14 +90,14 @@ public enum L10n {
         let code = resolvedLanguageCode()
         let format = string(forKey: key, languageCode: code)
         guard !args.isEmpty else { return format }
-        return String(format: format, locale: Locale(identifier: code == "zh-Hans" ? "zh_Hans" : "en"), arguments: args)
+        return String(format: format, locale: Locale(identifier: code), arguments: args)
     }
 
     /// Explicit-language lookup that does not depend on the global language setting (useful for tests/tools).
     public static func localized(_ key: String, language code: String, _ args: CVarArg...) -> String {
         let format = string(forKey: key, languageCode: code)
         guard !args.isEmpty else { return format }
-        return String(format: format, locale: Locale(identifier: code == "zh-Hans" ? "zh_Hans" : "en"), arguments: args)
+        return String(format: format, locale: Locale(identifier: code), arguments: args)
     }
 
     /// Convenience for count-dependent strings stored as `<base>.one` and `<base>.other`.

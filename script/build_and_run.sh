@@ -52,6 +52,12 @@ cat >"$INFO_PLIST" <<PLIST
   <array>
     <string>en</string>
     <string>zh-Hans</string>
+    <string>zh-Hant</string>
+    <string>ja</string>
+    <string>ko</string>
+    <string>de</string>
+    <string>fr</string>
+    <string>es</string>
   </array>
   <key>CFBundleExecutable</key>
   <string>$APP_NAME</string>

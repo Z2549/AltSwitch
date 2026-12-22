@@ -4,20 +4,54 @@ import Testing
 
 @Suite("Localization")
 struct LocalizationTests {
-    @Test func englishAndChineseTablesHaveIdenticalCompleteKeys() {
-        let english = L10n.table(for: "en")
-        let chinese = L10n.table(for: "zh-Hans")
-        #expect(!english.isEmpty)
-        #expect(!chinese.isEmpty)
-        #expect(Set(english.keys) == Set(chinese.keys))
-        for (key, value) in english {
-            #expect(!value.isEmpty, "Empty English value for \(key)")
-            #expect(value != key, "Untranslated English value for \(key)")
+    @Test func allLanguageTablesHaveIdenticalKeysAndPlaceholders() {
+        let base = L10n.table(for: "en")
+        #expect(!base.isEmpty)
+        #expect(AppLanguage.supportedCodes.count == 8)
+        #expect(Set(AppLanguage.supportedCodes) == Set(AppLanguage.allCases.compactMap(\.languageCode)))
+        for code in AppLanguage.supportedCodes {
+            let table = L10n.table(for: code)
+            #expect(Set(table.keys) == Set(base.keys), "Key mismatch in \(code): missing \(Set(base.keys).subtracting(table.keys)), extra \(Set(table.keys).subtracting(base.keys))")
+            for (key, baseValue) in base {
+                let value = table[key] ?? ""
+                #expect(!value.isEmpty, "Empty value in \(code) for \(key)")
+                #expect(value != key, "Raw key leaked in \(code) for \(key)")
+                let basePlaceholders = baseValue.components(separatedBy: "%@").count - 1
+                let valuePlaceholders = value.components(separatedBy: "%@").count - 1
+                #expect(valuePlaceholders == basePlaceholders, "Format placeholder mismatch in \(code) for \(key)")
+            }
         }
-        for (key, value) in chinese {
-            #expect(!value.isEmpty, "Empty Chinese value for \(key)")
-            #expect(value != key, "Untranslated Chinese value for \(key)")
-        }
+    }
+
+    @Test func additionalLanguageSamplesAndPreferredLanguageMapping() {
+        #expect(L10n.localized("tab.general", language: "zh-Hant") == "一般")
+        #expect(L10n.localized("tab.general", language: "ja") == "一般")
+        #expect(L10n.localized("tab.general", language: "ko") == "일반")
+        #expect(L10n.localized("tab.general", language: "de") == "Allgemein")
+        #expect(L10n.localized("tab.general", language: "fr") == "Général")
+        #expect(L10n.localized("tab.general", language: "es") == "General")
+
+        #expect(L10n.resolvedLanguageCode(forPreferred: "zh-Hans-CN") == "zh-Hans")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "zh-CN") == "zh-Hans")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "zh-Hant-TW") == "zh-Hant")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "zh-TW") == "zh-Hant")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "zh-HK") == "zh-Hant")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "zh-Hant") == "zh-Hant")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "ja-JP") == "ja")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "ko-KR") == "ko")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "de-AT") == "de")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "fr-CA") == "fr")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "es-MX") == "es")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "en-US") == "en")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "ru-RU") == "en")
+        #expect(L10n.resolvedLanguageCode(forPreferred: "pt-BR") == "en")
+    }
+
+    @Test func newLanguageFormattingMatchesPlaceholders() {
+        #expect(L10n.localized("gesture.display.swipe", language: "ja", "3") == "3本指の左右スワイプ")
+        #expect(L10n.localized("menu.switchWindowWithHotkey", language: "de", "⌥Tab") == "Fenster wechseln (⌥Tab)")
+        #expect(L10n.localized("menu.switchWindowWithHotkey", language: "fr", "⌥Tab") == "Changer de fenêtre (⌥Tab)")
+        #expect(L10n.localized("menu.switchWindowWithHotkey", language: "es", "⌥Tab") == "Cambiar de ventana (⌥Tab)")
     }
 
     @Test func explicitLanguageLookupAndFormatting() {
@@ -40,9 +74,23 @@ struct LocalizationTests {
         #expect(L10n.localized("settings.appearance.rows.value.other", language: "zh-Hans", "3") == "3 行")
         #expect(AppLanguage.simplifiedChinese.displayName == "简体中文")
         #expect(AppLanguage.english.displayName == "English")
-        #expect(AppLanguage.allCases.count == 3)
+        #expect(AppLanguage.traditionalChinese.displayName == "繁體中文")
+        #expect(AppLanguage.japanese.displayName == "日本語")
+        #expect(AppLanguage.korean.displayName == "한국어")
+        #expect(AppLanguage.german.displayName == "Deutsch")
+        #expect(AppLanguage.french.displayName == "Français")
+        #expect(AppLanguage.spanish.displayName == "Español")
+        #expect(AppLanguage.allCases.count == 9)
         #expect(AppLanguage(rawValue: "zh-Hans") == .simplifiedChinese)
         #expect(AppLanguage(rawValue: "en") == .english)
+        #expect(AppLanguage(rawValue: "zh-Hant") == .traditionalChinese)
+        #expect(AppLanguage(rawValue: "ja") == .japanese)
+        #expect(AppLanguage(rawValue: "ko") == .korean)
+        #expect(AppLanguage(rawValue: "de") == .german)
+        #expect(AppLanguage(rawValue: "fr") == .french)
+        #expect(AppLanguage(rawValue: "es") == .spanish)
+        #expect(AppLanguage.system.languageCode == nil)
+        #expect(AppLanguage.japanese.languageCode == "ja")
     }
 
     @Test func systemLanguageResolutionFallsBackToEnglishOrChinese() {

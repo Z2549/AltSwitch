@@ -1,0 +1,233 @@
+/* AltSwitch — Localisation française */
+
+/* Common */
+"common.authorized" = "Autorisé";
+"common.cancel" = "Annuler";
+"common.notAuthorized" = "Non autorisé";
+"common.notRunning" = "Inactif";
+"common.openSystemSettings" = "Ouvrir les Réglages système";
+"common.recheck" = "Vérifier à nouveau";
+"common.requestPermission" = "Demander l’autorisation";
+"common.restartEngine" = "Redémarrer le moteur";
+"common.restoreDefault" = "Rétablir les réglages par défaut";
+"common.restoreDefaultGestures" = "Rétablir les gestes par défaut";
+"common.showInFinder" = "Afficher dans le Finder";
+
+/* Tabs */
+"tab.general" = "Général";
+"tab.appearance" = "Apparence";
+"tab.gestures" = "Gestes";
+"tab.permissions" = "Autorisations et à propos";
+
+/* Settings window */
+"settings.window.title" = "Réglages d’AltSwitch";
+"settings.header.subtitle" = "Sélecteur de fenêtres avec gestes du trackpad personnalisables";
+
+/* Language */
+"language.system" = "Suivre le système";
+"settings.language.title" = "Langue de l’interface";
+"settings.language.label" = "Langue";
+"settings.language.note" = "Les modifications s’appliquent immédiatement à la fenêtre des réglages ; la barre des menus, le menu principal et le sélecteur utilisent la nouvelle langue à leur prochaine ouverture.";
+
+/* Dialogs */
+"dialog.resetAll.title" = "Rétablir les réglages par défaut ?";
+"dialog.resetAll.message" = "Le raccourci, tous les gestes, le comportement de changement et l’apparence seront rétablis à leurs valeurs initiales. Cette action est irréversible.";
+"dialog.resetGestures.title" = "Rétablir les gestes par défaut ?";
+"dialog.resetGestures.message" = "Cela rétablit « Balayage à trois doigts vers le bas pour réduire », « Balayage à trois doigts vers le haut pour ouvrir Mission Control » et « Balayage horizontal à trois doigts pour changer en direct ». Les gestes personnalisés seront supprimés.";
+
+/* Hotkey */
+"settings.hotkey.cardTitle" = "Raccourci du sélecteur de fenêtres";
+"settings.hotkey.globalShortcut" = "Raccourci global";
+"settings.hotkey.record" = "Enregistrer le raccourci";
+"settings.hotkey.cancelRecording" = "Annuler l’enregistrement";
+"settings.hotkey.recordingPrompt" = "Appuyez sur le nouveau raccourci (doit inclure au moins ⌘, ⌥ ou ⌃). Appuyez sur Échap pour annuler.";
+"settings.hotkey.recordingInvalid" = "Appuyez simultanément sur au moins ⌘, ⌥ ou ⌃ (Maj seul ne suffit pas).";
+"settings.hotkey.recordingPaused" = "Enregistrement… Le raccourci global est temporairement désactivé.";
+"settings.hotkey.active" = "Le raccourci est actif.";
+"settings.hotkey.inactive" = "Le raccourci n’est pas encore actif.";
+"hud.hotkeyRegisterFailed" = "Impossible d’enregistrer le raccourci %@. Il est peut-être déjà utilisé par une autre app.";
+
+/* Behavior */
+"settings.behavior.cardTitle" = "Comportement de changement";
+"settings.behavior.includeMinimized" = "Inclure les fenêtres réduites";
+"settings.behavior.wrap" = "Boucler la sélection en fin de liste";
+"settings.behavior.confirmOnRelease" = "Confirmer la sélection au relâchement de la touche de modification";
+"settings.behavior.confirmOnRelease.note" = "Si cette option est désactivée, le sélecteur ouvert par raccourci reste affiché après le relâchement de la touche de modification ; terminez avec ↵, un clic ou Échap.";
+
+/* Config file */
+"settings.config.cardTitle" = "Fichier de configuration";
+"settings.config.restoreAll" = "Rétablir les réglages par défaut…";
+"settings.config.note" = "La configuration est enregistrée au format JSON modifiable. Après modification, redémarrez AltSwitch ou rechargez-la dans « Autorisations et à propos ».";
+"config.loadWarning" = "Impossible de lire le fichier de configuration. Le fichier d’origine a été sauvegardé sous %@ et les réglages par défaut ont été rétablis.";
+
+/* Appearance */
+"settings.appearance.cardTitle" = "Disposition et thème";
+"settings.appearance.theme" = "Thème";
+"settings.appearance.layout" = "Disposition";
+"settings.appearance.content" = "Contenu";
+"settings.appearance.position" = "Position";
+"settings.appearance.columns" = "Colonnes max. par ligne";
+"settings.appearance.columns.value" = "%@ colonnes";
+"settings.appearance.rows" = "Lignes visibles max.";
+"settings.appearance.rows.value.one" = "%@ ligne";
+"settings.appearance.rows.value.other" = "%@ lignes";
+"settings.appearance.listWidth" = "Largeur de la liste";
+"settings.appearance.thumbnailWidth" = "Largeur des aperçus";
+"settings.appearance.iconSize" = "Taille des icônes de fenêtre";
+"settings.appearance.note" = "Les modifications d’apparence prennent effet à la prochaine ouverture du sélecteur ; les aperçus en direct continuent de s’actualiser tant qu’il est ouvert.";
+"settings.thumbnailPermission.cardTitle" = "Autorisation pour les aperçus en direct";
+"settings.thumbnailPermission.granted" = "L’enregistrement de l’écran est autorisé. Les aperçus des fenêtres s’actualisent en continu tant que le sélecteur est ouvert.";
+"settings.thumbnailPermission.missing" = "L’autorisation « Enregistrement de l’écran » est requise pour afficher les aperçus des fenêtres. Sans elle, ou si une fenêtre ne peut pas être capturée, les icônes d’app sont affichées à la place.";
+"settings.thumbnailPermission.restartNote" = "Si l’autorisation ne prend pas effet immédiatement, quittez et relancez AltSwitch.";
+"settings.text.cardTitle" = "Titres et astuces";
+"settings.text.showTitles" = "Afficher les titres des fenêtres";
+"settings.text.showAppNames" = "Afficher aussi les noms d’app";
+"settings.text.showHints" = "Afficher les astuces en bas";
+"settings.panel.cardTitle" = "Style du panneau";
+"settings.panel.opacity" = "Opacité de l’arrière-plan";
+"settings.panel.cornerRadius" = "Rayon des coins";
+"settings.panel.animation" = "Durée de l’animation d’ouverture";
+"settings.panel.animationValue" = "%@ s";
+"theme.system" = "Système";
+"theme.light" = "Clair";
+"theme.dark" = "Sombre";
+"layout.grid" = "Grille";
+"layout.list" = "Liste";
+"content.appIcon" = "Icônes d’app";
+"content.windowThumbnail" = "Aperçus de fenêtres en direct";
+"position.center" = "Centre de l’écran";
+"position.top" = "Haut de l’écran";
+"position.bottom" = "Bas de l’écran";
+
+/* Gestures */
+"settings.gestures.listTitle" = "Liste des gestes";
+"settings.gestures.count.one" = "%@ élément";
+"settings.gestures.count.other" = "%@ éléments";
+"settings.gestures.add" = "Ajouter un geste";
+"settings.gestures.empty" = "Aucun geste pour l’instant. Cliquez sur « Ajouter un geste » pour en créer un, par exemple : Balayage à trois doigts vers le haut → Ouvrir Mission Control.";
+"settings.gestures.note" = "Les gestes ne sont reconnus que lorsque les doigts touchent réellement le trackpad ; un geste ne se déclenche que si la distance et la vitesse dépassent toutes deux leurs seuils. « Balayer pour changer » ouvre la fenêtre au relâchement de tous les doigts ; pour un même nombre de doigts, il occupe les directions gauche/droite et a priorité sur les actions gauche/droite. En cas de doublon, seul le premier geste s’applique.";
+"settings.gestures.engine.title" = "Moteur de gestes";
+"settings.gestures.engine.running.one" = "Actif · Connecté à %@ trackpad";
+"settings.gestures.engine.running.other" = "Actif · Connecté à %@ trackpads";
+"settings.gestures.engine.notRunningWithError" = "Inactif : %@";
+"settings.gestures.engine.status" = "Doigts en contact : %@ · Dernier geste reconnu : %@";
+"settings.gestures.engine.note" = "Touchez et balayez le trackpad pour voir ici le nombre de doigts et le dernier geste reconnu. Par défaut, trois doigts : balayage vers le bas pour réduire, vers le haut pour Mission Control, vers la gauche/droite pour changer en direct.";
+"settings.gestures.systemConflict.title" = "Risque de conflit avec les gestes du système";
+"settings.gestures.systemConflict.note" = "AltSwitch ne peut qu’observer les touches brutes et n’empêche pas macOS de réagir aux gestes système activés. Dans « Réglages système > Trackpad > Plus de gestes », désactivez les gestes « Mission Control / App Exposé » en conflit, ou utilisez un autre nombre de doigts.";
+"settings.gestures.systemConflict.openTrackpad" = "Ouvrir les réglages du trackpad";
+"gesture.lastMatch.none" = "Aucun geste reconnu pour l’instant";
+"gesture.lastMatch.action" = "%@ doigts : %@ → %@";
+"gesture.lastMatch.swipe" = "Balayage horizontal %@ doigts → changement en direct";
+"systemGesture.threeFingerVertical" = "Le geste système « Balayer vers le haut/bas avec trois doigts » est activé";
+"systemGesture.fourFingerVertical" = "Le geste système « Balayer vers le haut/bas avec quatre doigts » est activé";
+"systemGesture.missionControl" = "Mission Control";
+"systemGesture.appExpose" = "App Exposé";
+"systemGesture.verticalEnabled" = "Le geste trackpad système « %@ » est activé";
+
+/* Gesture model display names */
+"direction.up" = "Balayer vers le haut";
+"direction.down" = "Balayer vers le bas";
+"direction.left" = "Balayer vers la gauche";
+"direction.right" = "Balayer vers la droite";
+"action.minimizeWindow" = "Réduire la fenêtre active";
+"action.missionControl" = "Ouvrir Mission Control";
+"action.appExpose" = "App Exposé";
+"action.showDesktop" = "Afficher le bureau";
+"action.openSwitcher" = "Ouvrir le sélecteur de fenêtres";
+"action.nextWindow" = "Passer à la fenêtre suivante";
+"action.previousWindow" = "Passer à la fenêtre précédente";
+"gestureMode.action" = "Déclencher une action";
+"gestureMode.swipeSwitcher" = "Balayer pour changer";
+"gesture.display.swipe" = "Balayage horizontal à %@ doigts";
+"gesture.display.directional" = "%@ doigts : %@";
+
+/* Gesture editor */
+"settings.gesture.conflict" = "Conflit de gestes ; seuls certains s’appliquent";
+"settings.gesture.delete" = "Supprimer le geste";
+"settings.gesture.mode" = "Type de geste";
+"settings.gesture.fingers" = "Doigts";
+"settings.gesture.fingers.value" = "%@ doigts";
+"settings.gesture.direction" = "Direction";
+"settings.gesture.action" = "Action";
+"settings.gesture.triggerDistance" = "Distance de déclenchement %@";
+"settings.gesture.triggerDistance.help" = "Se déclenche lorsque la distance cumulée atteint ce pourcentage de la taille du trackpad";
+"settings.gesture.minVelocity" = "Vitesse minimale %@";
+"settings.gesture.minVelocity.help" = "Distance normalisée par seconde ; 0 désactive le contrôle de vitesse";
+"settings.gesture.cooldown" = "Temps de recharge %@ s";
+"settings.gesture.cooldown.help" = "Après le déclenchement, levez les doigts et attendez ce délai avant de pouvoir recommencer";
+"settings.gesture.swipe.note" = "Balayez vers la gauche ou la droite pour ouvrir le sélecteur ; la sélection suit vos doigts. Au relâchement de tous les doigts, la fenêtre sélectionnée s’ouvre ; appuyez sur Échap pour annuler.";
+"settings.gesture.activationDistance" = "Distance d’activation %@";
+"settings.gesture.activationDistance.help" = "Ouvre le sélecteur lorsque le déplacement horizontal dépasse ce pourcentage de la largeur du trackpad";
+"settings.gesture.stepDistance" = "Distance par étape %@";
+"settings.gesture.stepDistance.help" = "Après l’activation, chaque déplacement horizontal de ce pourcentage fait avancer la sélection d’une étape";
+"settings.gesture.minVelocityZero" = "Vitesse minimale %@ (0 = désactivé)";
+"settings.gesture.cooldownSwipe.help" = "Après avoir relâché les doigts pour ouvrir une fenêtre, attendez ce délai avant de pouvoir recommencer";
+
+/* Permissions */
+"settings.permissions.accessibility.title" = "Autorisation d’accessibilité";
+"settings.permissions.accessibility.note" = "Sert à lire la liste des fenêtres, cibler une fenêtre, réduire la fenêtre active et envoyer des raccourcis système. Si l’état ne se met pas à jour après la première autorisation, quittez et rouvrez AltSwitch.";
+"settings.permissions.screenRecording.title" = "Autorisation d’enregistrement de l’écran";
+"settings.permissions.screenRecording.note" = "Nécessaire uniquement pour le mode d’affichage « Aperçus de fenêtres en direct » ; les icônes d’app, le changement de fenêtre et les gestes n’en ont pas besoin. Si l’autorisation ne prend pas effet, quittez et relancez AltSwitch.";
+"settings.permissions.engine.title" = "Moteur de gestes du trackpad";
+"settings.permissions.engine.running.one" = "Surveillance tactile privée active (%@ appareil)";
+"settings.permissions.engine.running.other" = "Surveillance tactile privée active (%@ appareils)";
+"settings.permissions.engine.note" = "La reconnaissance des gestes ne nécessite pas l’enregistrement de l’écran. Si aucune donnée tactile n’arrive après un redémarrage, vérifiez qu’AltSwitch est autorisé dans « Réglages système > Confidentialité et sécurité > Surveillance de l’entrée ».";
+"hud.accessibilityGranted" = "L’autorisation d’accessibilité est active";
+"hud.screenRecordingGranted" = "L’autorisation d’enregistrement de l’écran est active";
+"multitouch.startFailed" = "Impossible de démarrer la surveillance du trackpad";
+
+/* About */
+"settings.about.title" = "À propos d’AltSwitch";
+"settings.about.version" = "Version";
+"settings.about.showConfig" = "Afficher le fichier de configuration dans le Finder";
+"settings.about.reloadConfig" = "Recharger la configuration";
+"settings.about.note" = "Sélecteur de fenêtres (icônes d’app / aperçus en direct) avec gestes du trackpad personnalisables. Optimisations multi-Space, profils multiples et lancement à l’ouverture de session sont prévus pour plus tard.";
+
+/* Menu bar & main menu */
+"statusbar.tooltip" = "AltSwitch — Sélecteur de fenêtres et gestes du trackpad";
+"menu.switchWindow" = "Changer de fenêtre";
+"menu.switchWindowWithHotkey" = "Changer de fenêtre (%@)";
+"menu.settings" = "Réglages…";
+"menu.restartGestureEngine" = "Redémarrer le moteur de gestes";
+"menu.hotkey" = "Raccourci";
+"menu.hotkeyWithValue" = "Raccourci global : %@ (%@)";
+"status.active" = "Actif";
+"status.inactive" = "Inactif";
+"menu.accessibility" = "Accessibilité";
+"menu.accessibilityGranted" = "Accessibilité : autorisé";
+"menu.accessibilityDenied" = "Accessibilité : non autorisé (cliquer pour configurer)";
+"menu.gestureEngine" = "Moteur de gestes";
+"menu.gestureEngineRunning.one" = "Moteur de gestes : actif (%@ trackpad)";
+"menu.gestureEngineRunning.other" = "Moteur de gestes : actif (%@ trackpads)";
+"menu.gestureEngineStopped" = "Moteur de gestes : inactif";
+"menu.quit" = "Quitter AltSwitch";
+"mainMenu.about" = "À propos d’AltSwitch";
+"mainMenu.hide" = "Masquer AltSwitch";
+"mainMenu.edit" = "Édition";
+"mainMenu.edit.undo" = "Annuler";
+"mainMenu.edit.redo" = "Rétablir";
+"mainMenu.edit.cut" = "Couper";
+"mainMenu.edit.copy" = "Copier";
+"mainMenu.edit.paste" = "Coller";
+"mainMenu.edit.selectAll" = "Tout sélectionner";
+"mainMenu.window" = "Fenêtre";
+"mainMenu.window.close" = "Fermer la fenêtre";
+"mainMenu.window.minimize" = "Réduire";
+
+/* Switcher & HUD */
+"switcher.hint.keys" = "Tab / ↑↓ pour naviguer · ↵ ou clic pour ouvrir · Échap pour annuler";
+"switcher.hint.swipe" = "Balayer pour choisir · Relâcher pour ouvrir la fenêtre en surbrillance · Échap pour annuler";
+"hud.needAccessibility.minimize" = "L’autorisation d’accessibilité est requise pour réduire les fenêtres";
+"hud.needAccessibility.switch" = "L’autorisation d’accessibilité est requise pour changer de fenêtre";
+"hud.noWindows" = "Aucune fenêtre vers laquelle basculer";
+"hud.thumbnailPermissionFallback" = "L’autorisation d’enregistrement de l’écran est requise pour les aperçus. Affichage des icônes d’app à la place.";
+"hud.cannotSwitch" = "Impossible de passer à cette fenêtre";
+
+/* Windows */
+"window.appFallback" = "App";
+"window.untitled" = "Fenêtre sans titre";
+"window.minimize.needAccessibility" = "L’autorisation d’accessibilité est requise. Veuillez l’accorder dans les réglages d’AltSwitch.";
+"window.minimize.noFrontmost" = "Aucune fenêtre au premier plan à réduire";
+"window.minimize.notFound" = "Aucune fenêtre à réduire n’a été trouvée";
+"window.minimize.success" = "Fenêtre active réduite";
+"window.minimize.cannot" = "La fenêtre active ne peut pas être réduite (elle est peut-être en plein écran)";

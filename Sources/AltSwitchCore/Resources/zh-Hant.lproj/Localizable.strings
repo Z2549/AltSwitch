@@ -1,0 +1,233 @@
+/* AltSwitch — 繁體中文本地化 */
+
+/* Common */
+"common.authorized" = "已授權";
+"common.cancel" = "取消";
+"common.notAuthorized" = "未授權";
+"common.notRunning" = "未執行";
+"common.openSystemSettings" = "開啟系統設定";
+"common.recheck" = "重新檢查";
+"common.requestPermission" = "要求權限";
+"common.restartEngine" = "重新啟動引擎";
+"common.restoreDefault" = "還原預設值";
+"common.restoreDefaultGestures" = "還原預設手勢";
+"common.showInFinder" = "在 Finder 中顯示";
+
+/* Tabs */
+"tab.general" = "一般";
+"tab.appearance" = "外觀";
+"tab.gestures" = "手勢";
+"tab.permissions" = "權限與關於";
+
+/* Settings window */
+"settings.window.title" = "AltSwitch 設定";
+"settings.header.subtitle" = "視窗切換器與可自訂的觸控式軌跡板手勢";
+
+/* Language */
+"language.system" = "跟隨系統";
+"settings.language.title" = "介面語言";
+"settings.language.label" = "語言";
+"settings.language.note" = "變更後設定視窗立即生效；選單列、主選單和切換器會在下次開啟時使用新語言。";
+
+/* Dialogs */
+"dialog.resetAll.title" = "還原預設設定？";
+"dialog.resetAll.message" = "快速鍵、全部手勢、切換行為和外觀都會還原為初始值，此操作無法復原。";
+"dialog.resetGestures.title" = "還原預設手勢？";
+"dialog.resetGestures.message" = "將還原為「三指下滑縮小目前視窗」「三指上滑開啟指揮中心」和「三指左右滑動跟手切換視窗」，自訂手勢會被移除。";
+
+/* Hotkey */
+"settings.hotkey.cardTitle" = "視窗切換快速鍵";
+"settings.hotkey.globalShortcut" = "全域快速鍵";
+"settings.hotkey.record" = "錄製快速鍵";
+"settings.hotkey.cancelRecording" = "取消錄製";
+"settings.hotkey.recordingPrompt" = "請按下新的組合鍵（至少包含 ⌘、⌥、⌃ 之一），按 Esc 取消。";
+"settings.hotkey.recordingInvalid" = "請同時按下 ⌘、⌥ 或 ⌃ 中的至少一個修飾鍵（僅 Shift 不夠）。";
+"settings.hotkey.recordingPaused" = "錄製中，全域快速鍵已暫時停用。";
+"settings.hotkey.active" = "快速鍵已生效。";
+"settings.hotkey.inactive" = "快速鍵尚未生效。";
+"hud.hotkeyRegisterFailed" = "快速鍵 %@ 註冊失敗，可能已被其他應用程式占用。";
+
+/* Behavior */
+"settings.behavior.cardTitle" = "切換行為";
+"settings.behavior.includeMinimized" = "包含最小化視窗";
+"settings.behavior.wrap" = "清單循環選取（到達結尾後回到開頭）";
+"settings.behavior.confirmOnRelease" = "放開修飾鍵時確認切換";
+"settings.behavior.confirmOnRelease.note" = "關閉後，按快速鍵開啟的切換器不會隨修飾鍵放開而關閉；按 ↵、點擊視窗或按 Esc 結束。";
+
+/* Config file */
+"settings.config.cardTitle" = "設定檔";
+"settings.config.restoreAll" = "還原預設設定…";
+"settings.config.note" = "設定儲存為 JSON，可直接編輯；修改後重新啟動 AltSwitch 或在「權限與關於」中重新載入。";
+"config.loadWarning" = "無法讀取設定檔，原檔案已備份為 %@，目前已還原預設設定。";
+
+/* Appearance */
+"settings.appearance.cardTitle" = "版面與主題";
+"settings.appearance.theme" = "外觀主題";
+"settings.appearance.layout" = "版面";
+"settings.appearance.content" = "顯示內容";
+"settings.appearance.position" = "顯示位置";
+"settings.appearance.columns" = "每列最多欄數";
+"settings.appearance.columns.value" = "%@ 欄";
+"settings.appearance.rows" = "最多顯示列數";
+"settings.appearance.rows.value.one" = "%@ 列";
+"settings.appearance.rows.value.other" = "%@ 列";
+"settings.appearance.listWidth" = "清單寬度";
+"settings.appearance.thumbnailWidth" = "縮圖寬度";
+"settings.appearance.iconSize" = "視窗圖示大小";
+"settings.appearance.note" = "外觀修改會在下次開啟切換器時生效；即時視窗縮圖會在切換器開啟期間持續重新整理視窗內容。";
+"settings.thumbnailPermission.cardTitle" = "即時視窗縮圖權限";
+"settings.thumbnailPermission.granted" = "螢幕錄製權限已授權，切換器開啟期間會持續重新整理視窗畫面。";
+"settings.thumbnailPermission.missing" = "需要「螢幕錄製」權限才能顯示視窗畫面；未授權或視窗無法擷取時會改用應用程式圖示。";
+"settings.thumbnailPermission.restartNote" = "授權後如未立即生效，請結束並重新啟動 AltSwitch。";
+"settings.text.cardTitle" = "文字與提示";
+"settings.text.showTitles" = "顯示視窗標題";
+"settings.text.showAppNames" = "同時顯示應用程式名稱";
+"settings.text.showHints" = "在底部顯示操作提示";
+"settings.panel.cardTitle" = "面板樣式";
+"settings.panel.opacity" = "背景不透明度";
+"settings.panel.cornerRadius" = "圓角";
+"settings.panel.animation" = "開啟動畫時長";
+"settings.panel.animationValue" = "%@ 秒";
+"theme.system" = "跟隨系統";
+"theme.light" = "淺色";
+"theme.dark" = "深色";
+"layout.grid" = "格狀";
+"layout.list" = "清單";
+"content.appIcon" = "應用程式圖示";
+"content.windowThumbnail" = "即時視窗縮圖";
+"position.center" = "螢幕中央";
+"position.top" = "螢幕上方";
+"position.bottom" = "螢幕下方";
+
+/* Gestures */
+"settings.gestures.listTitle" = "手勢清單";
+"settings.gestures.count.one" = "%@ 項";
+"settings.gestures.count.other" = "%@ 項";
+"settings.gestures.add" = "新增手勢";
+"settings.gestures.empty" = "還沒有手勢。點擊「新增手勢」建立一個，例如：三指上滑 → 開啟指揮中心。";
+"settings.gestures.note" = "手勢只在手指實際接觸觸控式軌跡板時辨識；位移和速度同時達到門檻才會觸發。左右「跟手切換」在抬手時開啟高亮視窗；同一手指數下它會占用左右方向並優先於左右觸發動作，重複手勢僅第一條生效。";
+"settings.gestures.engine.title" = "手勢引擎";
+"settings.gestures.engine.running.one" = "執行中 · 已連線 %@ 個觸控式軌跡板裝置";
+"settings.gestures.engine.running.other" = "執行中 · 已連線 %@ 個觸控式軌跡板裝置";
+"settings.gestures.engine.notRunningWithError" = "未執行：%@";
+"settings.gestures.engine.status" = "目前接觸手指：%@ · 最近辨識：%@";
+"settings.gestures.engine.note" = "在觸控式軌跡板上實際接觸並滑動，可在此看到手指數量與最近辨識結果。預設使用三指：下滑縮小、上滑指揮中心、左右滑動跟手切換視窗。";
+"settings.gestures.systemConflict.title" = "可能被系統手勢搶先處理";
+"settings.gestures.systemConflict.note" = "本程式只能監聽原始觸控，無法阻止系統回應已開啟的手勢。請到「系統設定 > 觸控式軌跡板 > 更多手勢」關閉衝突的「指揮中心 / App Exposé」手勢，或改用其他手指數。";
+"settings.gestures.systemConflict.openTrackpad" = "開啟觸控式軌跡板設定";
+"gesture.lastMatch.none" = "尚未辨識到手勢";
+"gesture.lastMatch.action" = "%@ 指%@ → %@";
+"gesture.lastMatch.swipe" = "%@ 指左右滑動 → 跟手切換視窗";
+"systemGesture.threeFingerVertical" = "系統「三指上下滑」手勢處於開啟狀態";
+"systemGesture.fourFingerVertical" = "系統「四指上下滑」手勢處於開啟狀態";
+"systemGesture.missionControl" = "指揮中心";
+"systemGesture.appExpose" = "App Exposé";
+"systemGesture.verticalEnabled" = "系統「%@」觸控式軌跡板手勢處於開啟狀態";
+
+/* Gesture model display names */
+"direction.up" = "上滑";
+"direction.down" = "下滑";
+"direction.left" = "左滑";
+"direction.right" = "右滑";
+"action.minimizeWindow" = "最小化目前視窗";
+"action.missionControl" = "開啟指揮中心";
+"action.appExpose" = "App Exposé";
+"action.showDesktop" = "顯示桌面";
+"action.openSwitcher" = "開啟視窗切換器";
+"action.nextWindow" = "切換到下一個視窗";
+"action.previousWindow" = "切換到上一個視窗";
+"gestureMode.action" = "執行動作";
+"gestureMode.swipeSwitcher" = "跟手切換視窗";
+"gesture.display.swipe" = "%@ 指左右滑動";
+"gesture.display.directional" = "%@ 指%@";
+
+/* Gesture editor */
+"settings.gesture.conflict" = "手勢衝突，僅部分生效";
+"settings.gesture.delete" = "刪除手勢";
+"settings.gesture.mode" = "手勢類型";
+"settings.gesture.fingers" = "手指數";
+"settings.gesture.fingers.value" = "%@ 指";
+"settings.gesture.direction" = "方向";
+"settings.gesture.action" = "執行動作";
+"settings.gesture.triggerDistance" = "觸發距離 %@";
+"settings.gesture.triggerDistance.help" = "累計位移達到觸控式軌跡板高度的該比例時觸發";
+"settings.gesture.minVelocity" = "最低速度 %@";
+"settings.gesture.minVelocity.help" = "正規化位移/秒；設為 0 可關閉速度限制";
+"settings.gesture.cooldown" = "冷卻 %@ 秒";
+"settings.gesture.cooldown.help" = "觸發後需抬手並等待該時長才能再次觸發";
+"settings.gesture.swipe.note" = "左右滑動開啟切換器，高亮項目會隨手指左右移動；所有手指抬起時開啟目前高亮的視窗，按 Esc 取消。";
+"settings.gesture.activationDistance" = "啟用距離 %@";
+"settings.gesture.activationDistance.help" = "橫向滑動超過觸控式軌跡板寬度的該比例後開啟切換器";
+"settings.gesture.stepDistance" = "每格距離 %@";
+"settings.gesture.stepDistance.help" = "啟用後手指再橫向移動該比例的距離，選取移動一格";
+"settings.gesture.minVelocityZero" = "最低速度 %@（0 為關閉）";
+"settings.gesture.cooldownSwipe.help" = "抬手開啟視窗後，需等待該時長才能再次觸發";
+
+/* Permissions */
+"settings.permissions.accessibility.title" = "輔助使用權限";
+"settings.permissions.accessibility.note" = "用於讀取視窗清單、切換到指定視窗、最小化目前視窗以及傳送系統快速鍵。首次授權後如果狀態沒有更新，請結束並重新開啟 AltSwitch。";
+"settings.permissions.screenRecording.title" = "螢幕錄製權限";
+"settings.permissions.screenRecording.note" = "僅「即時視窗縮圖」顯示模式需要此權限；應用程式圖示模式、視窗切換和手勢功能都不需要螢幕錄製。授權後如未生效，請結束並重新啟動 AltSwitch。";
+"settings.permissions.engine.title" = "觸控式軌跡板手勢引擎";
+"settings.permissions.engine.running.one" = "私有觸控監聽執行中（%@ 個裝置）";
+"settings.permissions.engine.running.other" = "私有觸控監聽執行中（%@ 個裝置）";
+"settings.permissions.engine.note" = "手勢辨識不依賴螢幕錄製權限。如果重新啟動後仍收不到觸控影格，可在「系統設定 > 隱私權與安全性 > 輸入監控」中檢查 AltSwitch 是否被允許。";
+"hud.accessibilityGranted" = "輔助使用權限已生效";
+"hud.screenRecordingGranted" = "螢幕錄製權限已生效";
+"multitouch.startFailed" = "觸控式軌跡板監聽啟動失敗";
+
+/* About */
+"settings.about.title" = "關於 AltSwitch";
+"settings.about.version" = "版本";
+"settings.about.showConfig" = "在 Finder 中顯示設定檔";
+"settings.about.reloadConfig" = "重新載入設定";
+"settings.about.note" = "視窗切換器（應用程式圖示 / 即時視窗縮圖）+ 可自訂的觸控式軌跡板手勢。跨 Space 專項最佳化、多組設定、登入時啟動等會在後續階段補充。";
+
+/* Menu bar & main menu */
+"statusbar.tooltip" = "AltSwitch — 視窗切換與觸控式軌跡板手勢";
+"menu.switchWindow" = "切換視窗";
+"menu.switchWindowWithHotkey" = "切換視窗（%@）";
+"menu.settings" = "設定…";
+"menu.restartGestureEngine" = "重新啟動手勢引擎";
+"menu.hotkey" = "快速鍵";
+"menu.hotkeyWithValue" = "全域快速鍵：%@（%@）";
+"status.active" = "已生效";
+"status.inactive" = "未生效";
+"menu.accessibility" = "輔助使用權限";
+"menu.accessibilityGranted" = "輔助使用權限：已授權";
+"menu.accessibilityDenied" = "輔助使用權限：未授權（點擊設定）";
+"menu.gestureEngine" = "手勢引擎";
+"menu.gestureEngineRunning.one" = "手勢引擎：執行中（%@ 個觸控式軌跡板）";
+"menu.gestureEngineRunning.other" = "手勢引擎：執行中（%@ 個觸控式軌跡板）";
+"menu.gestureEngineStopped" = "手勢引擎：未執行";
+"menu.quit" = "結束 AltSwitch";
+"mainMenu.about" = "關於 AltSwitch";
+"mainMenu.hide" = "隱藏 AltSwitch";
+"mainMenu.edit" = "編輯";
+"mainMenu.edit.undo" = "復原";
+"mainMenu.edit.redo" = "重做";
+"mainMenu.edit.cut" = "剪下";
+"mainMenu.edit.copy" = "拷貝";
+"mainMenu.edit.paste" = "貼上";
+"mainMenu.edit.selectAll" = "全選";
+"mainMenu.window" = "視窗";
+"mainMenu.window.close" = "關閉視窗";
+"mainMenu.window.minimize" = "最小化";
+
+/* Switcher & HUD */
+"switcher.hint.keys" = "Tab / ↑↓ 切換 · ↵ 或點擊確認 · Esc 取消";
+"switcher.hint.swipe" = "左右滑動選取 · 抬手開啟所選視窗 · Esc 取消";
+"hud.needAccessibility.minimize" = "需要輔助使用權限才能最小化視窗";
+"hud.needAccessibility.switch" = "需要輔助使用權限才能切換視窗";
+"hud.noWindows" = "沒有可切換的視窗";
+"hud.thumbnailPermissionFallback" = "視窗縮圖需要螢幕錄製權限，已改用應用程式圖示";
+"hud.cannotSwitch" = "無法切換到該視窗";
+
+/* Windows */
+"window.appFallback" = "應用程式";
+"window.untitled" = "未命名視窗";
+"window.minimize.needAccessibility" = "需要輔助使用權限，請在 AltSwitch 設定中授權";
+"window.minimize.noFrontmost" = "沒有可最小化的前景視窗";
+"window.minimize.notFound" = "找不到可最小化的視窗";
+"window.minimize.success" = "已最小化目前視窗";
+"window.minimize.cannot" = "目前視窗無法最小化（可能處於全螢幕）";
