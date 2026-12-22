@@ -1,0 +1,159 @@
+import AppKit
+import Combine
+import AltSwitchCore
+
+/// Bridges raw trackpad frames to one-shot action recognizers and the continuous swipe-switcher recognizer.
+final class GestureService: ObservableObject {
+    @Published private(set) var isRunning = false
+    @Published private(set) var deviceCount = 0
+    @Published private(set) var lastError: String?
+    @Published private(set) var activeFingerCount = 0
+    @Published private(set) var lastMatchDescription: String = "尚未识别到手势"
+
+    var onAction: ((GestureAction, GestureBinding) -> Void)?
+    var onSwipeBegan: ((GestureBinding) -> Void)?
+    var onSwipeStep: ((Int) -> Void)?
+    var onSwipeEnded: ((Int) -> Void)?
+
+    private let monitor: MultitouchMonitor
+    private var actionRecognizers: [Int: GestureRecognizer] = [:]
+    private var swipeRecognizers: [Int: SwipeSwitcherRecognizer] = [:]
+    private var bindings: [GestureBinding]
+    private var effectiveActionBindings: [GestureBinding] = []
+    private var effectiveSwipeBindings: [GestureBinding] = []
+
+    init(bindings: [GestureBinding] = GestureBinding.defaults) {
+        self.bindings = bindings
+        self.monitor = MultitouchMonitor(delivery: .mainQueue)
+        rebuildEffectiveBindings()
+        monitor.onFrame = { [weak self] frame in
+            self?.handle(frame)
+        }
+        let center = NSWorkspace.shared.notificationCenter
+        center.addObserver(self, selector: #selector(systemWillSleep), name: NSWorkspace.willSleepNotification, object: nil)
+        center.addObserver(self, selector: #selector(systemDidWake), name: NSWorkspace.didWakeNotification, object: nil)
+    }
+
+    deinit {
+        NSWorkspace.shared.notificationCenter.removeObserver(self)
+        monitor.stop()
+    }
+
+    func updateBindings(_ newBindings: [GestureBinding]) {
+        bindings = newBindings
+        rebuildEffectiveBindings()
+    }
+
+    func start() {
+        guard !isRunning else { return }
+        lastError = nil
+        do {
+            let count = try monitor.start()
+            deviceCount = count
+            isRunning = true
+            AppLog.gestures.info("gesture engine started with \(count, privacy: .public) trackpad device(s)")
+        } catch {
+            deviceCount = 0
+            isRunning = false
+            lastError = error.localizedDescription
+            AppLog.gestures.error("gesture engine failed to start: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    func stop() {
+        guard isRunning else { return }
+        monitor.stop()
+        isRunning = false
+        deviceCount = 0
+        activeFingerCount = 0
+        actionRecognizers.removeAll()
+        swipeRecognizers.removeAll()
+        AppLog.gestures.info("gesture engine stopped")
+    }
+
+    @objc private func systemWillSleep() {
+        stop()
+    }
+
+    @objc private func systemDidWake() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+            self?.start()
+        }
+    }
+
+    // MARK: - Binding routing
+
+    /// Enabled one-shot actions and enabled continuous horizontal switchers.
+    /// A horizontal switcher claims left/right for its finger count, so horizontal action
+    /// bindings on the same finger count are excluded from the one-shot recognizer.
+    private func rebuildEffectiveBindings() {
+        let enabled = bindings.filter(\.isEnabled)
+        let switchers = enabled.filter { $0.mode == .swipeSwitcher }
+        let claimedFingers = Set(switchers.map(\.fingerCount))
+        let actions = enabled.filter { binding in
+            guard binding.mode == .action else { return false }
+            if binding.direction.isVertical { return true }
+            return !claimedFingers.contains(binding.fingerCount)
+        }
+        effectiveSwipeBindings = switchers
+        effectiveActionBindings = actions
+        for recognizer in actionRecognizers.values {
+            recognizer.bindings = actions
+        }
+        for recognizer in swipeRecognizers.values {
+            recognizer.bindings = switchers
+        }
+    }
+
+    // MARK: - Frame handling
+
+    private func handle(_ frame: TouchFrame) {
+        let actionRecognizer: GestureRecognizer
+        if let existing = actionRecognizers[frame.deviceIndex] {
+            actionRecognizer = existing
+        } else {
+            let created = GestureRecognizer(bindings: effectiveActionBindings)
+            actionRecognizers[frame.deviceIndex] = created
+            actionRecognizer = created
+        }
+
+        let swipeRecognizer: SwipeSwitcherRecognizer
+        if let existing = swipeRecognizers[frame.deviceIndex] {
+            swipeRecognizer = existing
+        } else {
+            let created = SwipeSwitcherRecognizer(bindings: effectiveSwipeBindings)
+            swipeRecognizers[frame.deviceIndex] = created
+            swipeRecognizer = created
+            AppLog.gestures.info("receiving raw touch frames from device \(frame.deviceIndex, privacy: .public)")
+        }
+
+        let activeCount = frame.touches.filter(\.isTouching).count
+        if activeFingerCount != activeCount {
+            activeFingerCount = activeCount
+        }
+
+        if let match = actionRecognizer.process(touches: frame.touches, timestamp: frame.timestamp),
+           let binding = effectiveActionBindings.first(where: { $0.id == match.bindingID }) {
+            let description = "\(match.fingerCount) 指\(match.direction.displayName) → \(match.action.displayName)"
+            lastMatchDescription = description
+            AppLog.gestures.info("recognized gesture: \(description, privacy: .public)")
+            onAction?(binding.action, binding)
+        }
+
+        let events = swipeRecognizer.process(touches: frame.touches, timestamp: frame.timestamp)
+        for event in events {
+            switch event {
+            case .began(let bindingID, let fingerCount):
+                guard let binding = effectiveSwipeBindings.first(where: { $0.id == bindingID }) else { continue }
+                let description = "\(fingerCount) 指左右滑动 → 跟手切换窗口"
+                lastMatchDescription = description
+                AppLog.gestures.info("recognized gesture: \(description, privacy: .public)")
+                onSwipeBegan?(binding)
+            case .stepped(let steps):
+                onSwipeStep?(steps)
+            case .ended(let steps):
+                onSwipeEnded?(steps)
+            }
+        }
+    }
+}
