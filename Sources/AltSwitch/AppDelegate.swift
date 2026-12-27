@@ -175,6 +175,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 AppLog.lifecycle.info("accessibility permission changed: \(trusted, privacy: .public)")
                 if trusted {
                     FeedbackHUD.shared.show(L10n.t("hud.accessibilityGranted"), symbolName: "checkmark.shield.fill")
+                    self.gestureService.refreshSystemEventSuppression()
                 }
             }
             let screenRecording = PermissionsManager.isScreenRecordingGranted
@@ -210,6 +211,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         lines.append("contentMode=\(configStore.config.appearance.contentMode.rawValue)")
         lines.append("hotkeyRegistered=\(status.hotkeyRegistered)")
         lines.append("gestureEngineRunning=\(gestureService.isRunning) devices=\(gestureService.deviceCount)")
+        lines.append("systemEventSuppression=\(gestureService.isSystemEventSuppressionActive)")
 
         guard trusted else {
             lines.append("AX permission not granted; skipping window and switcher checks")

@@ -38,6 +38,7 @@ final class GestureService: ObservableObject {
     }
 
     private let monitor: MultitouchMonitor
+    private let systemSuppressor: SystemGestureSuppressor
     private var actionRecognizers: [Int: GestureRecognizer] = [:]
     private var swipeRecognizers: [Int: SwipeSwitcherRecognizer] = [:]
     private var bindings: [GestureBinding]
@@ -46,10 +47,20 @@ final class GestureService: ObservableObject {
 
     init(bindings: [GestureBinding] = GestureBinding.defaults) {
         self.bindings = bindings
-        self.monitor = MultitouchMonitor(delivery: .mainQueue)
+        self.systemSuppressor = SystemGestureSuppressor(bindings: bindings)
+        // 原始触控帧以 inline 方式先更新吞事件状态，再切回主线程做识别，
+        // 保证系统合成的滚动事件到达事件 Tap 时已经处于“接管中”。
+        self.monitor = MultitouchMonitor(delivery: .inline)
         rebuildEffectiveBindings()
         monitor.onFrame = { [weak self] frame in
-            self?.handle(frame)
+            guard let self else { return }
+            let activeCount = frame.touches.reduce(into: 0) { count, touch in
+                if touch.isTouching { count += 1 }
+            }
+            self.systemSuppressor.updateTouches(activeTouches: activeCount)
+            DispatchQueue.main.async { [weak self] in
+                self?.handle(frame)
+            }
         }
         let center = NSWorkspace.shared.notificationCenter
         center.addObserver(self, selector: #selector(systemWillSleep), name: NSWorkspace.willSleepNotification, object: nil)
@@ -63,7 +74,18 @@ final class GestureService: ObservableObject {
 
     func updateBindings(_ newBindings: [GestureBinding]) {
         bindings = newBindings
+        systemSuppressor.updateBindings(newBindings)
         rebuildEffectiveBindings()
+    }
+
+    /// 辅助功能权限稍后授予时，补建用于吞事件的事件 Tap。
+    func refreshSystemEventSuppression() {
+        guard isRunning, !systemSuppressor.isActive else { return }
+        _ = systemSuppressor.start()
+    }
+
+    var isSystemEventSuppressionActive: Bool {
+        systemSuppressor.isActive
     }
 
     func start() {
@@ -73,7 +95,8 @@ final class GestureService: ObservableObject {
             let count = try monitor.start()
             deviceCount = count
             isRunning = true
-            AppLog.gestures.info("gesture engine started with \(count, privacy: .public) trackpad device(s)")
+            let suppression = systemSuppressor.start()
+            AppLog.gestures.info("gesture engine started with \(count, privacy: .public) trackpad device(s), systemEventSuppression=\(suppression, privacy: .public)")
         } catch {
             deviceCount = 0
             isRunning = false
@@ -85,6 +108,7 @@ final class GestureService: ObservableObject {
     func stop() {
         guard isRunning else { return }
         monitor.stop()
+        systemSuppressor.stop()
         isRunning = false
         deviceCount = 0
         activeFingerCount = 0
