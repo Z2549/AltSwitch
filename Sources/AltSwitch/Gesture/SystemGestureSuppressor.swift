@@ -34,6 +34,33 @@ final class SystemGestureSuppressor {
         lock.unlock()
     }
 
+    /// Drops any in-flight gesture claim at sleep/wake boundaries without touching the event tap.
+    func resetTouchState() {
+        lock.lock()
+        state.reset()
+        lock.unlock()
+    }
+
+    /// Re-enables or rebuilds the event tap if the system disabled it or the port died across sleep.
+    func ensureActive() {
+        lock.lock()
+        let port = tap
+        let wasActive = active
+        lock.unlock()
+        if !wasActive || port == nil || !CFMachPortIsValid(port!) {
+            if wasActive { stop() }
+            _ = start()
+            return
+        }
+        if let port, !CGEvent.tapIsEnabled(tap: port) {
+            CGEvent.tapEnable(tap: port, enable: true)
+            if !CGEvent.tapIsEnabled(tap: port) {
+                stop()
+                _ = start()
+            }
+        }
+    }
+
     /// Must be called inline from the MultitouchSupport callback thread (not hopped to main).
     func updateTouches(activeTouches: Int) {
         let now = CFAbsoluteTimeGetCurrent()

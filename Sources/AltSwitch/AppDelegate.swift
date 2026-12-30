@@ -73,6 +73,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         applyHotkey(configStore.config.hotkey)
         startPermissionPolling()
 
+        if CommandLine.arguments.contains("--test-sleep-wake") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
+                self?.gestureService.simulateSleepWakeForDiagnostics()
+            }
+        }
+
         if isSelfTest {
             scheduleSelfTest()
         } else {

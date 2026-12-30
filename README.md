@@ -40,6 +40,8 @@ AltSwitch 是一个常驻菜单栏的原生 macOS 应用，使用 Swift / AppKit
 
 > **不再让前台 App 先“抢”手势**：当已接管的多指手势进行中时，AltSwitch 会在会话事件层（`CGEventTap`）吞掉系统同步发给前台 App 的连续滚动 / 滑动事件（以及松手后的惯性滚动与收尾事件），因此不会先触发焦点应用的滑动/回弹，再触发 AltSwitch 的动作。1–2 指普通滚动和鼠标滚轮不受影响；该拦截依赖辅助功能权限，权限稍后授予时会自动启用。
 
+> **休眠不再崩溃退出**：`willSleep` 阶段不调用 `MTDeviceStop`（MultitouchSupport 私有框架在该阶段反注册热插拔通知会触发 PAC / `CFRunLoopSourceInvalidate` 崩溃，导致进程退出、OmniFive 把模块同步为关闭），只清空进行中的识别状态并保持触控流；唤醒时重置状态并检查 / 重建事件 Tap。可用 `open -n dist/AltSwitch.app --args --test-sleep-wake` 做进程内诊断。
+
 ### 界面语言（i18n）
 
 - 内置 **8 种完整界面语言**，每种语言均包含全部 198 条界面文案，使用标准 `.lproj/Localizable.strings` 本地化资源：

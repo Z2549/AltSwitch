@@ -118,13 +118,51 @@ final class GestureService: ObservableObject {
     }
 
     @objc private func systemWillSleep() {
-        stop()
+        // 不要在这里调用 monitor.stop()（即 MTDeviceStop）：在 willSleep 通知阶段停止
+        // 设备会触发 MultitouchSupport 私有框架的 mt_DeviceUnregisterForHotplugNotifications，
+        // 进而因 CFRunLoopSourceInvalidate 崩溃，进程退出后 OmniFive 会把模块同步为关闭。
+        // 这里只丢弃进行中的识别状态，触控流保持不动，唤醒后继续接收新帧。
+        resetRecognitionState()
+        systemSuppressor.resetTouchState()
+        AppLog.gestures.info("system will sleep; keeping trackpad stream alive")
     }
 
     @objc private func systemDidWake() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
-            self?.start()
+        resetRecognitionState()
+        systemSuppressor.resetTouchState()
+        if isRunning {
+            systemSuppressor.ensureActive()
+            AppLog.gestures.info("system woke; gesture engine kept running")
+        } else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+                self?.start()
+            }
         }
+    }
+
+    /// 诊断入口：在进程内走一遍睡眠/唤醒回调，用于验证不会像真实休眠那样崩溃。
+    func simulateSleepWakeForDiagnostics() {
+        if !Thread.isMainThread {
+            DispatchQueue.main.async { [weak self] in self?.simulateSleepWakeForDiagnostics() }
+            return
+        }
+        AppLog.lifecycle.info("diagnostic: simulating system will sleep")
+        systemWillSleep()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            guard let self else { return }
+            AppLog.lifecycle.info("diagnostic: simulating system did wake")
+            self.systemDidWake()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                AppLog.lifecycle.info("diagnostic: survived sleep/wake sequence, engineRunning=\(self.isRunning, privacy: .public) suppression=\(self.isSystemEventSuppressionActive, privacy: .public)")
+            }
+        }
+    }
+
+    /// 清空进行中的手势状态（休眠/唤醒边界），不触碰底层设备。
+    private func resetRecognitionState() {
+        activeFingerCount = 0
+        actionRecognizers.removeAll()
+        swipeRecognizers.removeAll()
     }
 
     // MARK: - Binding routing
