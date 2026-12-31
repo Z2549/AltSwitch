@@ -53,6 +53,8 @@
 "settings.behavior.wrap" = "列表循环选择（到达末尾后回到开头）";
 "settings.behavior.confirmOnRelease" = "松开修饰键时确认切换";
 "settings.behavior.confirmOnRelease.note" = "关闭后，按快捷键打开的切换器不会随修饰键松开而关闭；按 ↵、点击窗口或按 Esc 结束。";
+"settings.behavior.showMenuBarIcon" = "在菜单栏显示图标";
+"settings.behavior.showMenuBarIcon.note" = "关闭后不显示菜单栏图标；需要打开设置时重新打开 AltSwitch 即可。";
 
 /* Config file */
 "settings.config.cardTitle" = "配置文件";

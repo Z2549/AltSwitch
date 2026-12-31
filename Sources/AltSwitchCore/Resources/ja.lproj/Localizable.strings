@@ -53,6 +53,8 @@
 "settings.behavior.wrap" = "リストの末尾で選択を先頭に戻す";
 "settings.behavior.confirmOnRelease" = "修飾キーを離したときに選択を確定する";
 "settings.behavior.confirmOnRelease.note" = "オフにすると、ショートカットで開いた切り替え画面は修飾キーを離しても閉じません。↵、クリック、または Esc で終了します。";
+"settings.behavior.showMenuBarIcon" = "メニューバーにアイコンを表示";
+"settings.behavior.showMenuBarIcon.note" = "オフにするとメニューバーのアイコンが消えます。設定を開くには AltSwitch をもう一度開いてください。";
 
 /* Config file */
 "settings.config.cardTitle" = "設定ファイル";

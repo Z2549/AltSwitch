@@ -231,6 +231,12 @@ struct SettingsView: View {
                 Text(L10n.t("settings.behavior.confirmOnRelease.note"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                Divider()
+                Toggle(L10n.t("settings.behavior.showMenuBarIcon"), isOn: $configStore.config.showMenuBarIcon)
+                    .toggleStyle(.switch)
+                Text(L10n.t("settings.behavior.showMenuBarIcon.note"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             SettingsCard(title: L10n.t("settings.config.cardTitle")) {

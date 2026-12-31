@@ -53,6 +53,8 @@
 "settings.behavior.wrap" = "Recorrer la selección al llegar al final de la lista";
 "settings.behavior.confirmOnRelease" = "Confirmar la selección al soltar la tecla modificadora";
 "settings.behavior.confirmOnRelease.note" = "Si está desactivado, el selector abierto con el atajo permanece abierto al soltar la tecla modificadora; termina con ↵, un clic o Esc.";
+"settings.behavior.showMenuBarIcon" = "Mostrar icono en la barra de menús";
+"settings.behavior.showMenuBarIcon.note" = "Si se desactiva, el icono desaparece de la barra de menús. Vuelve a abrir AltSwitch para acceder a los ajustes.";
 
 /* Config file */
 "settings.config.cardTitle" = "Archivo de configuración";

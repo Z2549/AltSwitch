@@ -53,6 +53,8 @@
 "settings.behavior.wrap" = "Wrap selection at the end of the list";
 "settings.behavior.confirmOnRelease" = "Confirm selection when the modifier is released";
 "settings.behavior.confirmOnRelease.note" = "When off, the switcher opened by shortcut stays open after you release the modifier; finish with ↵, a click, or Esc.";
+"settings.behavior.showMenuBarIcon" = "Show menu bar icon";
+"settings.behavior.showMenuBarIcon.note" = "When off, the menu bar icon is removed. Reopen AltSwitch to open settings.";
 
 /* Config file */
 "settings.config.cardTitle" = "Configuration File";

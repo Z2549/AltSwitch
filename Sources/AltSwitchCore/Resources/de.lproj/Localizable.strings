@@ -53,6 +53,8 @@
 "settings.behavior.wrap" = "Auswahl am Listenende umlaufen";
 "settings.behavior.confirmOnRelease" = "Auswahl beim Loslassen der Modifikatortaste bestätigen";
 "settings.behavior.confirmOnRelease.note" = "Wenn deaktiviert, bleibt der per Tastenkürzel geöffnete Wechsler nach dem Loslassen der Modifikatortaste offen; mit ↵, Klick oder Esc abschließen.";
+"settings.behavior.showMenuBarIcon" = "Symbol in der Menüleiste anzeigen";
+"settings.behavior.showMenuBarIcon.note" = "Wenn deaktiviert, wird das Menüleistensymbol entfernt. Öffne AltSwitch erneut, um die Einstellungen zu öffnen.";
 
 /* Config file */
 "settings.config.cardTitle" = "Konfigurationsdatei";

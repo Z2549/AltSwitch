@@ -53,6 +53,8 @@
 "settings.behavior.wrap" = "清單循環選取（到達結尾後回到開頭）";
 "settings.behavior.confirmOnRelease" = "放開修飾鍵時確認切換";
 "settings.behavior.confirmOnRelease.note" = "關閉後，按快速鍵開啟的切換器不會隨修飾鍵放開而關閉；按 ↵、點擊視窗或按 Esc 結束。";
+"settings.behavior.showMenuBarIcon" = "在選單列顯示圖示";
+"settings.behavior.showMenuBarIcon.note" = "關閉後不顯示選單列圖示；需要開啟設定時重新開啟 AltSwitch 即可。";
 
 /* Config file */
 "settings.config.cardTitle" = "設定檔";

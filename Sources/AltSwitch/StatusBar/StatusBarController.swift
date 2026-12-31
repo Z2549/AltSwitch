@@ -2,9 +2,12 @@ import AppKit
 import Combine
 import AltSwitchCore
 
-/// Menu bar entry point: switch windows, open settings, inspect status, restart gestures, quit.
+/// Optional menu bar entry point: switch windows, open settings, inspect status, restart gestures, quit.
+/// The status item is created only when `showMenuBarIcon` is enabled; turning it off removes the
+/// NSStatusItem from the system status bar so no icon remains.
 final class StatusBarController: NSObject, NSMenuDelegate {
-    private let statusItem: NSStatusItem
+    private var statusItem: NSStatusItem?
+    private let menu = NSMenu()
     private let status: AppStatus
     private let gestureService: GestureService
     private let configStore: ConfigStore
@@ -36,17 +39,36 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         self.onOpenSwitcher = onOpenSwitcher
         self.onOpenSettings = onOpenSettings
         self.onRestartGestureEngine = onRestartGestureEngine
-        self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         super.init()
 
-        if let button = statusItem.button {
-            let image = NSImage(systemSymbolName: "rectangle.stack", accessibilityDescription: "AltSwitch")
-            image?.isTemplate = true
-            button.image = image
-            button.toolTip = L10n.t("statusbar.tooltip")
-        }
+        configureMenu()
+        applyMenuBarVisibility(configStore.config.showMenuBarIcon)
 
-        let menu = NSMenu()
+        configStore.$config
+            .map(\.showMenuBarIcon)
+            .removeDuplicates()
+            .dropFirst()
+            .sink { [weak self] visible in
+                DispatchQueue.main.async {
+                    self?.applyMenuBarVisibility(visible)
+                }
+            }
+            .store(in: &cancellables)
+
+        configStore.$config
+            .map(\.language)
+            .removeDuplicates()
+            .dropFirst()
+            .sink { [weak self] language in
+                L10n.language = language
+                DispatchQueue.main.async {
+                    self?.applyLocalizedTitles()
+                }
+            }
+            .store(in: &cancellables)
+    }
+
+    private func configureMenu() {
         menu.delegate = self
 
         let switchItem = NSMenuItem(title: L10n.t("menu.switchWindow"), action: #selector(openSwitcher), keyEquivalent: "")
@@ -87,24 +109,28 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         quitItem.target = NSApp
         menu.addItem(quitItem)
         self.quitItem = quitItem
+    }
 
-        statusItem.menu = menu
-
-        configStore.$config
-            .map(\.language)
-            .removeDuplicates()
-            .dropFirst()
-            .sink { [weak self] language in
-                L10n.language = language
-                DispatchQueue.main.async {
-                    self?.applyLocalizedTitles()
-                }
+    private func applyMenuBarVisibility(_ visible: Bool) {
+        if visible {
+            guard statusItem == nil else { return }
+            let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+            if let button = item.button {
+                let image = NSImage(systemSymbolName: "rectangle.stack", accessibilityDescription: "AltSwitch")
+                image?.isTemplate = true
+                button.image = image
+                button.toolTip = L10n.t("statusbar.tooltip")
             }
-            .store(in: &cancellables)
+            item.menu = menu
+            statusItem = item
+        } else if let item = statusItem {
+            NSStatusBar.system.removeStatusItem(item)
+            statusItem = nil
+        }
     }
 
     private func applyLocalizedTitles() {
-        statusItem.button?.toolTip = L10n.t("statusbar.tooltip")
+        statusItem?.button?.toolTip = L10n.t("statusbar.tooltip")
         switcherItem?.title = L10n.t("menu.switchWindow")
         settingsItem?.title = L10n.t("menu.settings")
         restartItem?.title = L10n.t("menu.restartGestureEngine")

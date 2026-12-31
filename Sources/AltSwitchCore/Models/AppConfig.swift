@@ -422,6 +422,7 @@ public struct AppConfig: Codable, Equatable {
 
     public var schemaVersion: Int
     public var language: AppLanguage
+    public var showMenuBarIcon: Bool
     public var switcher: SwitcherConfig
     public var appearance: AppearanceConfig
     public var hotkey: HotkeyConfig
@@ -430,6 +431,7 @@ public struct AppConfig: Codable, Equatable {
     public init(
         schemaVersion: Int = AppConfig.currentSchemaVersion,
         language: AppLanguage = .system,
+        showMenuBarIcon: Bool = true,
         switcher: SwitcherConfig = SwitcherConfig(),
         appearance: AppearanceConfig = AppearanceConfig(),
         hotkey: HotkeyConfig = HotkeyConfig(),
@@ -437,6 +439,7 @@ public struct AppConfig: Codable, Equatable {
     ) {
         self.schemaVersion = schemaVersion
         self.language = language
+        self.showMenuBarIcon = showMenuBarIcon
         self.switcher = switcher
         self.appearance = appearance
         self.hotkey = hotkey
@@ -449,6 +452,7 @@ public struct AppConfig: Codable, Equatable {
         // Configs created before schemaVersion existed are treated as version 1 so they get migrations.
         schemaVersion = (try? c.decodeIfPresent(Int.self, forKey: .schemaVersion)) ?? 1
         language = (try? c.decodeIfPresent(AppLanguage.self, forKey: .language)) ?? d.language
+        showMenuBarIcon = (try? c.decodeIfPresent(Bool.self, forKey: .showMenuBarIcon)) ?? d.showMenuBarIcon
         switcher = (try? c.decodeIfPresent(SwitcherConfig.self, forKey: .switcher)) ?? d.switcher
         appearance = (try? c.decodeIfPresent(AppearanceConfig.self, forKey: .appearance)) ?? d.appearance
         hotkey = (try? c.decodeIfPresent(HotkeyConfig.self, forKey: .hotkey)) ?? d.hotkey

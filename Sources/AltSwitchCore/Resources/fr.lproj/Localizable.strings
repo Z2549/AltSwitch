@@ -53,6 +53,8 @@
 "settings.behavior.wrap" = "Boucler la sélection en fin de liste";
 "settings.behavior.confirmOnRelease" = "Confirmer la sélection au relâchement de la touche de modification";
 "settings.behavior.confirmOnRelease.note" = "Si cette option est désactivée, le sélecteur ouvert par raccourci reste affiché après le relâchement de la touche de modification ; terminez avec ↵, un clic ou Échap.";
+"settings.behavior.showMenuBarIcon" = "Afficher l’icône dans la barre des menus";
+"settings.behavior.showMenuBarIcon.note" = "Désactivé, l’icône disparaît de la barre des menus. Rouvrez AltSwitch pour accéder aux réglages.";
 
 /* Config file */
 "settings.config.cardTitle" = "Fichier de configuration";
